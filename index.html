@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DropDeck — di DJ Fly</title>
+<meta name="description" content="DropDeck: console DJ a due deck nel browser. Early access test.">
+<meta name="theme-color" content="#0b0d11">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+  :root{
+    --bg:#0b0d11; --card:#151922; --line:#242a36; --fg:#e9edf4; --muted:#9aa3b2;
+    --d1:#4f9bff; --d2:#ff7a2f;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{
+    background:radial-gradient(1200px 600px at 20% 10%,#1a2440 0%,transparent 60%),
+               radial-gradient(900px 500px at 80% 90%,#3a1a10 0%,transparent 60%),
+               var(--bg);
+    color:var(--fg);font:16px/1.6 var(--sans);
+    display:grid;place-items:center;padding:32px
+  }
+  .card{
+    max-width:720px;width:100%;background:var(--card);border:1px solid var(--line);
+    border-radius:20px;padding:40px clamp(24px,5vw,48px);
+    box-shadow:0 30px 80px #0008
+  }
+  .logo{
+    width:72px;height:72px;border-radius:18px;background:#0d0d0f;
+    display:grid;place-items:center;margin-bottom:24px;border:1px solid var(--line)
+  }
+  .logo svg{width:52px;height:52px}
+  h1{font-size:clamp(32px,5vw,48px);font-weight:900;letter-spacing:-.02em;margin:0 0 8px}
+  h1 span{color:var(--d2)}
+  .by{color:var(--muted);font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:20px}
+  .lead{color:#c9d1dc;font-size:18px;max-width:58ch;margin:0 0 28px}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:14px 22px;border-radius:12px;text-decoration:none;font-weight:700;
+    border:1px solid var(--line);color:var(--fg);background:#1c2130;transition:transform .15s
+  }
+  .btn:hover{transform:translateY(-1px)}
+  .btn.primary{
+    background:linear-gradient(135deg,var(--d1),var(--d2));color:#0b0d11;border-color:transparent
+  }
+  .btn.primary::before{content:"▶";margin-right:2px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:8px}
+  .f{background:#10141c;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .f b{display:block;color:var(--d1);font-size:13px;margin-bottom:4px;letter-spacing:.04em;text-transform:uppercase}
+  .f span{color:var(--muted);font-size:14px}
+  .tip{margin-top:22px;padding:14px 16px;background:#10141c;border:1px solid var(--line);border-radius:12px;font-size:14px;color:var(--muted)}
+  .tip code{background:#0b0d11;padding:2px 6px;border-radius:4px;color:#e9edf4;font-size:13px}
+  .foot{margin-top:24px;font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+  .foot a{color:var(--muted)}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="logo">
+    <svg viewBox="0 0 512 512" aria-hidden="true">
+      <rect width="512" height="512" rx="96" fill="#0d0d0f"/>
+      <circle cx="256" cy="256" r="196" fill="#1b1b20" stroke="#3ea6ff" stroke-width="18"/>
+      <circle cx="256" cy="256" r="150" fill="none" stroke="#ffffff10" stroke-width="40"/>
+      <circle cx="256" cy="256" r="92" fill="#ff7a3d"/>
+      <text x="256" y="246" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="30" fill="#0b0b0d">DROP</text>
+      <text x="256" y="284" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="38" fill="#0b0b0d">DECK</text>
+    </svg>
+  </div>
+
+  <div class="by">di DJ Fly · early access</div>
+  <h1>Drop<span>Deck</span></h1>
+  <p class="lead">Console DJ a due deck direttamente nel browser. Controller MIDI, touch, tastiera o gesti della mano. Sync preciso, effetti per deck, cuffia separata. Niente installazioni.</p>
+
+  <div class="cta">
+    <a class="btn primary" href="dj-live.html">Apri la console</a>
+    <a class="btn" href="landing/">Presentazione completa</a>
+    <a class="btn" href="docs/SCHEDA_TECNICA.html">Scheda tecnica</a>
+    <a class="btn" href="https://github.com/iacreatorcar/dj-live" target="_blank" rel="noopener">GitHub</a>
+  </div>
+
+  <div class="grid">
+    <div class="f"><b>Due deck</b><span>BPM al centesimo, waveform, hot cue, loop, scratch.</span></div>
+    <div class="f"><b>Sync</b><span>Tempo + fase con correzione continua.</span></div>
+    <div class="f"><b>FX per deck</b><span>HPF, LPF, Flanger, Echo, Reverb, Phaser + Color FX.</span></div>
+    <div class="f"><b>MIDI</b><span>Preset incorporato + LEARN per qualsiasi controller.</span></div>
+    <div class="f"><b>Cuffia separata</b><span>Scheda 4 canali: master 1-2, cue 3-4, CUE MIX.</span></div>
+    <div class="f"><b>REC</b><span>Registrazione del mix in WAV 16 bit.</span></div>
+  </div>
+
+  <div class="tip">
+    <b>Suggerimento:</b> apri in <b>Chrome</b> o <b>Edge</b> (serve Web MIDI). Collega il controller via USB <em>prima</em> di aprire la console. Da Windows chiudi gli altri programmi DJ: la porta MIDI è usabile da un solo processo.
+  </div>
+
+  <div class="foot">
+    <span>© 2026 DropDeck — di DJ Fly</span>
+    <span>v1.0 · early access</span>
+  </div>
+</main>
+</body>
+</html>
