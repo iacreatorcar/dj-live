@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<title>CD FlyDJ Track Pro</title>
+<title>DropDeck</title>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0d0d0f;--panel:#17171a;--panel2:#202024;--line:#2c2c32;--text:#e6e6ea;--dim:#85858f;
@@ -312,7 +312,7 @@ body.tablet .bpm{font-size:26px}
   <h3>Impostazioni <button id="sClose">✕</button></h3>
   <h4>SKIN / TEMPLATE</h4>
   <div class="skins">
-    <button class="skin" data-skin="studio"><b>CD FlyDJ · Studio</b><span>Layout software classico, mixer essenziale con filtro.</span></button>
+    <button class="skin" data-skin="studio"><b>DropDeck · Studio</b><span>Layout software classico, mixer essenziale con filtro.</span></button>
     <button class="skin" data-skin="club"><b>Club Mixer</b><span>Mixer metallo, manopole argento TRIM/HI/MID/LOW/COLOR, CUE arancio, Color FX, Beat FX con display e ON blu.</span></button>
     <button class="skin" data-skin="allin"><b>All-in-One</b><span>Console all-in-one: jog da lettore club con anello LED, pad in gomma illuminati, play verde e cue arancio, tasti effetti Beat FX.</span></button>
   </div>
@@ -1096,7 +1096,7 @@ function drawClubJog(d){
   // display centrale
   x.fillStyle='#050608';x.beginPath();x.arc(0,0,r*.44,0,7);x.fill();x.strokeStyle='#2b2d31';x.lineWidth=r*.01;x.stroke();
   x.fillStyle=d.buf?'#e8f2ff':'#3a3d44';x.textAlign='center';x.textBaseline='middle';
-  x.font=`800 ${r*.06}px Manrope, sans-serif`;x.fillText('CD FLYDJ · '+d.num,0,-r*.24,r*.7);
+  x.font=`800 ${r*.06}px Manrope, sans-serif`;x.fillText('DROPDECK · '+d.num,0,-r*.24,r*.7);
   x.font=`800 ${r*.13}px Manrope, sans-serif`;x.fillText(d.buf?fmt((dur-p)/d.base):'--:--.-',0,-r*.04,r*.78);
   x.font=`700 ${r*.065}px Manrope, sans-serif`;x.fillStyle=d.synced?(d.beatLock?'#2f9cff':'#ffb21a'):'#9aa3b2';
   x.fillText(d.buf?(d.bpm*d.base).toFixed(1)+' BPM':'TRACK PRO',0,r*.13,r*.7);
@@ -1119,13 +1119,13 @@ function drawPlatter(d){
   x.strokeStyle='rgba(255,255,255,.045)';x.lineWidth=1;for(let k=.47;k<.87;k+=.035){x.beginPath();x.arc(0,0,r*k,0,7);x.stroke()}
   x.rotate(a);
   x.fillStyle='#fff';x.fillRect(-r*.014,-r*.88,r*.028,r*.22);          // marker di rotazione
-  // etichetta centrale CD FLYDJ
+  // etichetta centrale DROPDECK
   x.globalAlpha=d.buf?1:.45;x.fillStyle=d.color;x.beginPath();x.arc(0,0,r*.41,0,7);x.fill();
   x.strokeStyle='rgba(0,0,0,.3)';x.lineWidth=r*.015;x.beginPath();x.arc(0,0,r*.37,0,7);x.stroke();
   x.fillStyle='#0b0b0d';x.textAlign='center';x.textBaseline='middle';
-  x.font=`800 ${r*.05}px Manrope, sans-serif`;x.fillText('CD',0,-r*.17);
-  x.font=`800 ${r*.1}px Unbounded, sans-serif`;x.fillText('FLYDJ',0,-r*.03,r*.62);
-  x.font=`800 ${r*.05}px Manrope, sans-serif`;x.fillText('TRACK PRO · '+d.num,0,r*.14,r*.6);
+  x.font=`800 ${r*.05}px Manrope, sans-serif`;x.fillText('DROP',0,-r*.17);
+  x.font=`800 ${r*.1}px Unbounded, sans-serif`;x.fillText('DECK',0,-r*.03,r*.62);
+  x.font=`800 ${r*.05}px Manrope, sans-serif`;x.fillText('DECK · '+d.num,0,r*.14,r*.6);
   x.globalAlpha=1;x.fillStyle='#d9d9de';x.beginPath();x.arc(0,0,r*.03,0,7);x.fill();
   x.restore();
 }
@@ -1506,10 +1506,10 @@ function wizBack(){const L=MIDI.learn;if(!L)return;clearTimeout(L.tm);L.cand=nul
   do L.i=Math.max(0,L.i-1);while(L.i>0&&L.steps[L.i].mir&&L.skip[L.steps[L.i].mir]);wizShow()}
 function wizEnd(done){const L=MIDI.learn;if(L)clearTimeout(L.tm);MIDI.learn=null;saveMap();MIDI.led={};$('wiz').classList.remove('open');
   if(MIDI.acc)midiPorts();
-  if(done){exportMap();toast('Configurazione completata e salvata anche come file (djfly-controller-map.json)')}
+  if(done){exportMap();toast('Configurazione completata e salvata anche come file (dropdeck-controller-map.json)')}
   else toast('Configurazione interrotta: salvato quanto fatto, la prossima volta riprendi da qui')}
 function exportMap(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(MIDI.map,null,1)],{type:'application/json'}));
-  a.download='djfly-controller-map.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+  a.download='dropdeck-controller-map.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 function learnFeed(key,kind,raw,val){
   const L=MIDI.learn,st=L.steps[L.i];if(!st)return;
   const mapped=MIDI.map[key],press=(kind==='btn'&&val===1)||(kind==='cc'&&(st.kind==='rel'||raw===127));
@@ -1826,7 +1826,7 @@ $('bRec').onclick=async()=>{
   w(0,'RIFF');h.setUint32(4,36+bytes,true);w(8,'WAVE');w(12,'fmt ');h.setUint32(16,16,true);h.setUint16(20,1,true);h.setUint16(22,2,true);
   h.setUint32(24,sr,true);h.setUint32(28,sr*4,true);h.setUint16(32,4,true);h.setUint16(34,16,true);w(36,'data');h.setUint32(40,bytes,true);
   const a=document.createElement('a'),d=new Date();a.href=URL.createObjectURL(new Blob([h.buffer,...REC.chunks],{type:'audio/wav'}));
-  a.download=`CD-FlyDJ-mix-${d.toISOString().slice(0,16).replace(/[:T]/g,'-')}.wav`;a.click();REC.chunks=[];
+  a.download=`DropDeck-mix-${d.toISOString().slice(0,16).replace(/[:T]/g,'-')}.wav`;a.click();REC.chunks=[];
   toast('Mix salvato: '+a.download)};
 
 /* ===================== TASTIERA (scorciatoie di software DJ) =====================

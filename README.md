@@ -1,28 +1,45 @@
-# CD FlyDJ Track Pro
+# DropDeck
 
 Console DJ a due deck che gira interamente nel browser: motore audio Web Audio, controller via Web MIDI, gesti delle mani da webcam, installabile come PWA. Nessun server, nessuna build.
 
+Autore: **DJ Fly** · progetto **DropDeck**.
+
 **Presentazione e roadmap:** https://flydj.cdalise.com
 
-> Stato: **in sviluppo · early access**. La console (`dj-live.html`) non è pubblicata: online c'è solo la landing in `landing/`.
+> Stato: **in sviluppo · early access aperto**. La console (`dj-live.html`) è distribuita in questo repository per il test pubblico; online c'è la landing in `landing/`.
 
 ---
 
 ## Indice
 
-1. [Requisiti](#requisiti)
-2. [Avvio](#avvio)
-3. [Struttura del repository](#struttura-del-repository)
-4. [Architettura](#architettura)
-5. [Grafo audio](#grafo-audio)
-6. [MIDI](#midi)
-7. [Persistenza locale](#persistenza-locale)
-8. [PWA e offline](#pwa-e-offline)
-9. [Landing e deploy](#landing-e-deploy)
-10. [Limiti noti](#limiti-noti)
-11. [Roadmap](#roadmap)
+1. [Come provarla subito](#come-provarla-subito)
+2. [Requisiti](#requisiti)
+3. [Caratteristiche complete](#caratteristiche-complete)
+4. [Come si usa](#come-si-usa)
+5. [Struttura del repository](#struttura-del-repository)
+6. [Architettura](#architettura)
+7. [Grafo audio](#grafo-audio)
+8. [MIDI](#midi)
+9. [Persistenza locale](#persistenza-locale)
+10. [PWA e offline](#pwa-e-offline)
+11. [Landing e deploy](#landing-e-deploy)
+12. [Limiti noti](#limiti-noti)
+13. [Roadmap](#roadmap)
 
 ---
+
+## Come provarla subito
+
+```bash
+git clone https://github.com/<utente>/DropDeck.git
+cd DropDeck
+# apri direttamente dj-live.html in Chrome (doppio clic)
+#   oppure servilo in locale:
+python -m http.server 8080
+#   poi vai a http://localhost:8080/dj-live.html
+```
+
+Non serve installare nulla: nessuna build, nessun `npm install`, nessun server obbligatorio. Tutto il codice sta in `dj-live.html`.
 
 ## Requisiti
 
@@ -34,7 +51,77 @@ Console DJ a due deck che gira interamente nel browser: motore audio Web Audio, 
 | Audio | Stereo, oppure scheda a 4 canali (casse 1-2, cuffia 3-4). |
 | Formati | MP3, WAV, M4A/AAC, FLAC, OGG, OPUS; AIFF dove il browser lo decodifica. |
 
-## Avvio
+## Caratteristiche complete
+
+### Deck (x2)
+- Decodifica Web Audio da file locali (drag & drop o pulsante AGGIUNGI BRANI).
+- Analisi **BPM al centesimo** in background, beat grid allineata.
+- Waveform a 3 bande colorate (bassi/medi/alti) + overview completa del brano.
+- Piatto (jog) con etichetta **DROPDECK · n** e indicatore di posizione.
+- Trasporto: Play/Cue, Stop, Reverse, Censor, Slip.
+- Pitch fader con escursioni ±8 %, ±16 %, ±50 %; TAP tempo.
+- Hot cue (8 slot), Loop auto 1/32 → 32 battute, Beat Roll, Loop manuale IN/OUT.
+- Scratch bidirezionale con rilascio morbido.
+- Keylock NON presente (vedi Limiti noti).
+
+### Sync e tempo
+- Aggancio **tempo + fase** con PLL continuo (correzione max ±0,6 %, non udibile).
+- Stato visivo: **blu** = fase agganciata, **oro** = solo tempo.
+- Half / Double tempo con un tasto.
+
+### Mixer
+- Trim, EQ 3 bande (Low/Mid/High, Kill a −∞).
+- Filter / Color FX per canale, manopola centrata.
+- Fader di canale, crossfader con curva, master, booth.
+- CUE di canale + **CUE MIX software** (dosaggio master/pre-fader in cuffia).
+- VU-meter master e di canale.
+
+### Effetti
+- **Beat FX** per deck: HPF, LPF, Flanger, Echo, Reverb, Phaser.
+- Beats e Wet/Dry sincronizzati al BPM corrente.
+- **Color FX** (Dub Echo, Sweep, Noise, Filter) nelle skin Club Mixer e All-in-One.
+
+### Stems (senza IA)
+- Separazione approssimata mid/side: voce off, musica off, bassi off.
+- Latenza zero, nessun modello da scaricare.
+
+### Sampler
+- 4 slot audio, horn integrato, TAP tempo globale.
+
+### Libreria
+- Tab Files / Browse / Prepare / History.
+- Ricerca testuale, **Auto Gain** (−9…+6 dB), **Instant Doubles** (clona il deck opposto).
+
+### Registrazione
+- **REC** del master in WAV 16 bit stereo (~600 MB/h).
+- `AudioWorkletNode`; su `file://` fallback a `ScriptProcessorNode`.
+- Salvataggio automatico in Download: `DropDeck-mix-<data>.wav`.
+
+### Ingressi alternativi
+- **Touch** su tablet (modalità tablet dedicata).
+- **Tastiera** (mappatura di default).
+- **✋ Gesti delle mani** da webcam (MediaPipe Hands, on-device).
+- **🎤 Voce DEMO** (riconoscimento vocale del browser; solo dimostrativo).
+
+### MIDI
+- Qualsiasi controller DJ MIDI, 14 bit supportato.
+- **LEARN** per singolo controllo, configurazione guidata passo-passo.
+- Preset incorporato con pad scene, SHIFT e LED di ritorno.
+- Export / import mappa in JSON.
+
+### Interfaccia
+- **3 skin**: *Studio* (software classico), *Club Mixer* (mixer metallo + Beat FX con display + Color FX), *All-in-One* (jog da lettore club con anello LED, pad illuminati).
+- **Modalità tablet** con bottoni più grandi.
+- **Wake Lock** (schermo sempre acceso durante il set).
+- Schermo intero, orientamento landscape forzato in PWA.
+
+### PWA / offline
+- Installabile come app (Chrome/Edge: icona ⤓ nella barra indirizzi).
+- Service worker `network-first` con fallback cache: parte anche senza rete dopo la prima apertura.
+
+## Come si usa
+
+**1. Primo avvio**
 
 ```text
 1. Chiudi gli altri programmi DJ (su Windows una porta MIDI è usabile da un solo processo).
@@ -44,11 +131,27 @@ Console DJ a due deck che gira interamente nel browser: motore audio Web Audio, 
 5. + AGGIUNGI BRANI: l'analisi BPM parte in automatico.
 ```
 
-Per servire in locale via HTTP:
+**2. Caricare un brano**
+Trascina un file audio nel deck, oppure usa **+ AGGIUNGI BRANI** e doppio clic sulla riga della libreria. L'analisi BPM parte sola; quando è finita il brano è pronto per il sync.
 
-```bash
-python -m http.server 8080     # poi http://localhost:8080/dj-live.html
-```
+**3. Mixare**
+- Premi **PLAY** su A, alza il fader, porta il crossfader al centro.
+- Carica il secondo brano su B, premi **CUE** per preascolto in cuffia.
+- Premi **SYNC** su B: tempo e fase si agganciano ad A.
+- Usa EQ (taglia i bassi di uno dei due deck) e crossfader per entrare.
+
+**4. Scheda audio a 4 canali (cuffia separata)**
+Vai in **🎛 MIDI → uscita** e scegli la scheda del controller. Se espone 4 canali, master esce su 1-2 e cuffia su 3-4. Regola **CUE MIX** per dosare master/pre-fader in cuffia.
+
+**5. Registrare il set**
+Premi **● REC**, suona, ripremi: il WAV finisce nei Download come `DropDeck-mix-<data>.wav`.
+
+**6. Senza controller**
+- Tastiera, touch, oppure attiva **✋ MANI** per gesti con la webcam.
+- La skin **Studio** è pensata per mouse + tastiera.
+
+**7. Installazione come app**
+In Chrome/Edge, icona ⤓ nella barra indirizzi (serve HTTPS, non `file://`).
 
 ## Struttura del repository
 
@@ -119,9 +222,11 @@ Modalità di interpretazione: `btn` (note), `ccbtn` (CC come tasto), `ccnz` (CC 
 - Si carica da solo se la mappa è vuota; se esce una versione nuova viene proposto una volta.
 - Il controller è riconosciuto per nome della porta MIDI già usata (`djfly.ctrlName`), senza regex su nomi di prodotto.
 - La stessa parola chiave serve a preselezionare la scheda audio del controller in 🎛 MIDI → uscita.
-- Export/import della mappa in JSON (`djfly-controller-map.json`).
+- Export/import della mappa in JSON (`dropdeck-controller-map.json`).
 
 ## Persistenza locale
+
+Le chiavi conservano il prefisso `djfly.` per compatibilità con i dati già salvati dagli utenti early access:
 
 | Chiave `localStorage` | Contenuto |
 |---|---|
@@ -135,7 +240,7 @@ Gli ID skin salvati prima della rinomina vengono migrati all'avvio. I brani **no
 ## PWA e offline
 
 - `manifest.json`: `display: fullscreen`, `orientation: landscape`.
-- `sw.js`: cache `flydj-v1` con `dj-live.html`, `manifest.json`, `icon.svg`; strategia **network-first** con fallback in cache, solo richieste GET same-origin.
+- `sw.js`: cache `dropdeck-v1` con `dj-live.html`, `manifest.json`, `icon.svg`; strategia **network-first** con fallback in cache, solo richieste GET same-origin.
 - L'installazione richiede HTTPS.
 
 ## Landing e deploy
@@ -181,4 +286,4 @@ Dettagli in [`docs/PROMEMORIA_PROGETTO.md`](docs/PROMEMORIA_PROGETTO.md).
 
 ---
 
-© 2026 CD FlyDJ Track Pro. Tutti i diritti riservati. I nomi di prodotti di terzi eventualmente citati appartengono ai rispettivi proprietari.
+© 2026 **DropDeck** — di DJ Fly. Tutti i diritti riservati. I nomi di prodotti di terzi eventualmente citati appartengono ai rispettivi proprietari.

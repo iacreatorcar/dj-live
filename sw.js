@@ -1,6 +1,6 @@
-// CD FlyDJ Track Pro: tiene in cache la console, così sul tablet parte anche senza rete.
+// DropDeck: tiene in cache la console, così sul tablet parte anche senza rete.
 // Prima prova la rete (versione aggiornata), se manca usa la copia salvata.
-const CACHE = 'flydj-v1';
+const CACHE = 'dropdeck-v1';
 const FILES = ['dj-live.html', 'manifest.json', 'icon.svg'];
 
 self.addEventListener('install', e => {

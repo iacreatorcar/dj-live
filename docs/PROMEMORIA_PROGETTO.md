@@ -1,4 +1,4 @@
-# CD FlyDJ Track Pro — Promemoria di progetto
+# DropDeck — Promemoria di progetto
 
 *Aggiornato al 03/10/2026. Cartella di lavoro: `Sviluppo/DropDeck`.*
 
@@ -17,7 +17,7 @@ La console è **una sola pagina web**: `dj-live.html`, senza installazione né s
 
 ### Funzioni già presenti
 
-- **2 deck** con analisi BPM al centesimo, beat grid, waveform colorata per frequenza, overview, piatto con etichetta CD FLYDJ.
+- **2 deck** con analisi BPM al centesimo, beat grid, waveform colorata per frequenza, overview, piatto con etichetta DROPDECK.
 - **Sync** stile software DJ: blu = battuta agganciata, oro = solo tempo (dopo scratch o nudge); correzione continua invisibile, half/double tempo.
 - **Pad**: Hot Cue, Auto Loop (+ Roll con Shift), Fader Cuts, Sampler, e **pagina 2 EXTRA** (Shift + tasto modalità): Voce off, Musica off, Bassi off, Horn, Sync, Slip, Censor, Tap.
 - **Loop** ½ ×2, reloop, loop in/out; **Slip**, **Censor**, **scratch vero** avanti e indietro.
@@ -41,7 +41,7 @@ La console è **una sola pagina web**: `dj-live.html`, senza installazione né s
 | **Voce** | **Solo dimostrativa.** Con la musica alta il microfono sente le casse e si confonde. Nel prodotto finale non è un comando affidabile. |
 | **Uso in serata** | **Console controller + schermo** (PC o tablet). La voce resta per demo e presentazioni. |
 | **Mani** | Da sistemare in una fase dedicata. Voce e mani **non insieme**: accendendo una, l'altra si spegne. |
-| **Nome** | **CD FlyDJ Track Pro** (logo e piatti). |
+| **Nome** | **DropDeck** (logo e piatti). Autore: DJ Fly. |
 
 ---
 
@@ -60,10 +60,10 @@ La console è **una sola pagina web**: `dj-live.html`, senza installazione né s
 ## 4. Roadmap
 
 ### Fase 1 — Repository GitHub
-- Repository **privato** dedicato (es. `cd-flydj-track-pro`), separato dalla cartella utente: oggi `DropDeck` sta dentro un repository più grande insieme a tutta la home.
+- Repository dedicato (es. `dropdeck`), separato dalla cartella utente: oggi `DropDeck` sta dentro un repository più grande insieme a tutta la home.
 - Struttura proposta:
   ```
-  cd-flydj-track-pro/
+  dropdeck/
     app/        ← la console (oggi dj-live.html + manifest, sw, icona)
     desktop/    ← involucro .exe
     backend/    ← Supabase: database, funzioni, licenze
@@ -74,7 +74,7 @@ La console è **una sola pagina web**: `dj-live.html`, senza installazione né s
 
 ### Fase 2 — Web app su Vercel
 - Pubblicare la console su **Vercel** in **HTTPS**: obbligatorio per MIDI, webcam, microfono e installazione come app sul tablet.
-- Dominio dedicato (es. `app.cdflydj.…`).
+- Dominio dedicato (es. `app.dropdeck.…`).
 - Sul Samsung Tab: Chrome → "Aggiungi a schermata Home".
 - Limiti Android da ricordare: niente cuffia separata (la cuffia sente il master); il controller via USB-C OTG può aver bisogno di un **hub alimentato**.
 
