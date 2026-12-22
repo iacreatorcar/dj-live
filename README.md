@@ -65,9 +65,36 @@ Non serve installare nulla: nessuna build, nessun `npm install`, nessun server o
 - Keylock NON presente (vedi Limiti noti).
 
 ### Sync e tempo
-- Aggancio **tempo + fase** con PLL continuo (correzione max ±0,6 %, non udibile).
-- Stato visivo: **blu** = fase agganciata, **oro** = solo tempo.
-- Half / Double tempo con un tasto.
+
+Aggancio **tempo + fase** gestito da un PLL (phase-locked loop) che gira ogni **20 ms** sul deck in follow. Due stati distinti:
+
+- **Beat sync (LED blu)** — fase + tempo agganciati. Il PLL calcola la differenza di fase in secondi reali del brano sorgente (`phaseErr`, che tiene conto della beat grid e del rapporto half/double) e applica un **nudge proporzionale** sul `playbackRate` della sorgente audio:
+
+  ```
+  c = clamp( -e / 0.5,  -0.006,  +0.006 )   // e = errore di fase in secondi
+  rate = base * (1 + c)
+  ```
+
+  - **Guadagno**: costante di tempo ~0,5 s (errore di 1 s si correggerebbe in ~0,5 s a piena velocità, ma la correzione è limitata).
+  - **Clamp**: ±0,6 % (±6 cent, sotto la soglia percettiva di variazione di tono).
+  - **Deadband di update**: il nudge viene riapplicato solo se cambia di più di `1e-5` → nessun jitter inutile sul grafo audio.
+
+- **Soglia di risnap a 25 ms** — se l'errore di fase supera 25 ms (scratch sul master, salto cue, accavallamento) il PLL abbandona la correzione graduale e fa un **salto duro con crossfade di 6 ms** (`startSource` ritempistica): nessun click, nessun buco, fase reset.
+
+- **Tempo sync (LED oro)** — attivo quando l'utente muove il brano a mano (nudge, scratch, salto senza quantize). `beatLock` scende a false: il tempo resta agganciato, la fase la decidi tu. **Premi di nuovo SYNC** → `beatLock` torna true → PLL riaggancia la battuta senza riavviare la sorgente.
+
+- **Half / Double tracking automatico** — `follow()` prova i rapporti `1×`, `0,5×`, `2×` e sceglie quello col BPM più vicino (es. 70 ↔ 140, 87 ↔ 174). Rifiuta con toast se il rapporto scelto richiede più del ±50 % di pitch. Il range del pitch fader si espande da solo a 16 % o 50 % se serve.
+
+- **Guardie del PLL** — la correzione è sospesa (il deck non viene toccato) quando:
+  - uno dei due deck è in **drag** del piatto, in **bending** (pitch bend temporaneo), o in **scratch**;
+  - il deck in follow è **in loop**, o l'altro deck è in **roll** o in loop corto (< 1 battuta);
+  - un **lock temporaneo** è attivo (es. subito dopo un salto di cue — evita che il PLL risucchi il salto).
+
+- **Protezione pitch fader** — con sync attivo il pitch fader del controller viene ignorato finché non viene spostato di almeno **4 %** dal valore che aveva al momento del lock. Niente de-sync accidentale toccando il fader.
+
+- **Instant Doubles** — carica sullo stesso deck il brano dell'altro, stessa posizione, stesso tempo, stesso loop; se l'altro era in sync parte già agganciato.
+
+- Il **LED del SYNC** sul controller riflette lo stato: blu = beat lock, oro = solo tempo, spento = sync off.
 
 ### Mixer
 - Trim, EQ 3 bande (Low/Mid/High, Kill a −∞).
@@ -180,7 +207,7 @@ Applicazione single-file, senza framework né bundler. Moduli logici dentro lo s
 | Modulo | Responsabilità |
 |---|---|
 | **Deck** | Caricamento e decodifica, analisi BPM al centesimo, beat grid, waveform a 3 bande (bassi/medi/alti), trasporto, pitch (±8/16/50%), hot cue, loop/roll, slip, censor, scratch bidirezionale. |
-| **Sync** | Aggancio tempo + fase con loop di correzione continuo (PLL, max ±0,6% di velocità, non udibile); stato blu = fase agganciata, oro = solo tempo; half/double tempo. |
+| **Sync** | PLL a 20 ms sul deck in follow; guadagno proporzionale (errore / 0,5 s), clamp ±0,6 % (sotto soglia percettiva); risnap con crossfade a 6 ms se l'errore supera 25 ms; stato blu = beat lock, oro = solo tempo; tracking automatico half/double (1×, 0,5×, 2×); pitch fader bloccato finché non si muove oltre il 4 %. |
 | **Mixer** | Trim, EQ 3 bande, filtro / Color FX, fader di canale, crossfader, master, CUE di canale, CUE MIX software. |
 | **FX** | Catena per deck: HPF, LPF, Flanger, Echo, Reverb, Phaser, con Beats e Wet/Dry sincronizzati al BPM. Color FX (Dub Echo, Sweep, Noise, Filter) nelle skin Club/All-in-One. |
 | **Stems** | Separazione approssimata mid/side senza IA: voce off, musica off, bassi off. |
