@@ -1087,6 +1087,24 @@ function scratchTick(){
 /* ===================== DISEGNO ===================== */
 function fit(c){const r=c.getBoundingClientRect();c.width=Math.max(1,Math.round(r.width*DPR));c.height=Math.max(1,Math.round(r.height*DPR))}
 const wav={A:$('wA'),B:$('wB')},WV={};
+/* Scrub della waveform: tocco/clic/trascinamento (mano virtuale o controller MIDI pad incluso). */
+function wireWaveScrub(c,d){
+  let st=null;
+  const posToT=(e,p0)=>{const r=c.getBoundingClientRect(),dx=e.clientX-st.x0,span=WSPAN*d.base;
+    return (p0!=null)?clamp(p0-dx/r.width*span,0,(d.buf?.duration||0)-.01):0};
+  c.style.touchAction='none';c.style.cursor='ew-resize';
+  c.onpointerdown=e=>{if(!d.buf)return;e.preventDefault();c.setPointerCapture(e.pointerId);d.focus();
+    const r=c.getBoundingClientRect();st={x0:e.clientX,p0:d.pos(),wasPlay:d.playing,moved:false};
+    if(d.playing)d.pause();
+    // clic puro (senza drag) = seek assoluto al punto cliccato
+    st.target=d.pos()+((e.clientX-r.left)-r.width/2)/r.width*WSPAN*d.base};
+  c.onpointermove=e=>{if(!st)return;const dx=Math.abs(e.clientX-st.x0);
+    if(dx>2)st.moved=true;
+    if(st.moved)d.seek(posToT(e,st.p0))};
+  c.onpointerup=c.onpointercancel=e=>{if(!st)return;try{c.releasePointerCapture(e.pointerId)}catch(_){}
+    if(!st.moved)d.seek(clamp(st.target,0,(d.buf?.duration||0)-.01));
+    if(st.wasPlay)d.play();st=null};
+}
 function drawWave(d,c){ // waveform scorrevole a colori + beat grid; scala in tempo reale così le battute dei due deck si allineano a vista
   const x=c.getContext('2d'),w=c.width,h=c.height;
   let W=WV[d.id];if(!W||W.w!==w||W.h!==h){const img=x.createImageData(w,h);W=WV[d.id]={w,h,img,u:new Uint32Array(img.data.buffer)}}
@@ -1355,6 +1373,9 @@ const DECK_ACT={
   bendDn:(d,v,s)=>d.bendBtn(-1,!!v,s),bendUp:(d,v,s)=>d.bendBtn(1,!!v,s),
   jogTouch:(d,v)=>d.jogTouch(!!v),
   jog:(d,v,s)=>d.jogTurn(v,s),jogRing:(d,v,s)=>d.jogTurn(v,s,true),
+  // Scrub della timeline via MIDI (rotary/encoder): relativo = step = 1 battuta (SHIFT = 4 battute).
+  seek:(d,v,s)=>{if(!d.buf)return;const L=60/(d.bpm||120),step=(s?4:1)*Math.sign(v)*Math.max(1,Math.abs(v));
+    d.seek(clamp(d.pos()+step*L,0,d.buf.duration-.01))},
   // tasto modalità pad: normale = cambia modalità, con SHIFT = pagina 2 EXTRA (e ritorno)
   modeCue:(d,v,s)=>v&&(s?d.toggleExtra():d.setMode('cue')),modeLoop:(d,v,s)=>v&&(s?d.toggleExtra():d.setMode('loop')),
   modeFader:(d,v,s)=>v&&(s?d.toggleExtra():d.setMode('fader')),modeSampler:(d,v,s)=>v&&(s?d.toggleExtra():d.setMode('sampler')),
@@ -1614,7 +1635,7 @@ $('mImpF').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)
   try{MIDI.map=JSON.parse(await f.text());saveMap();if(MIDI.acc)midiPorts();toast('Mappa importata')}catch(err){toast('File non valido')}};
 /* elenco funzioni per l'assegnazione singola */
 const ONE_LIST=[...['A','B'].flatMap((dk,j)=>[...DECK_STEPS,...MIX_STEPS].map(([a,,t])=>[dk+'.'+a,`Deck ${j+1} · `+t.replace(/^(Premi|Porta|Gira|Muovi|Appoggia)\s+(il |la |l’|i )?/i,'').replace(/ del (deck|canale) #.*| #.*/,'').replace('#',j+1)])),
-  ...['A','B'].flatMap((dk,j)=>[[dk+'.stemVocal',`Deck ${j+1} · VOCE OFF`],[dk+'.stemMusic',`Deck ${j+1} · MUSICA OFF`],[dk+'.stemBass',`Deck ${j+1} · BASSI OFF`],[dk+'.horn',`Deck ${j+1} · 📯 HORN`]]),
+  ...['A','B'].flatMap((dk,j)=>[[dk+'.stemVocal',`Deck ${j+1} · VOCE OFF`],[dk+'.stemMusic',`Deck ${j+1} · MUSICA OFF`],[dk+'.stemBass',`Deck ${j+1} · BASSI OFF`],[dk+'.horn',`Deck ${j+1} · 📯 HORN`],[dk+'.seek',`Deck ${j+1} · Scrub timeline (encoder)`]]),
   ['A.fxUp','Deck 1 · Leva FX su (fissa)'],['A.fxDown','Deck 1 · Leva FX giù (momentanea)'],['B.fxUp','Deck 2 · Leva FX su (fissa)'],['B.fxDown','Deck 2 · Leva FX giù (momentanea)'],
   ['xf','Crossfader'],['cueMix','Cue Mix (cuffia)'],['browse','Browse (gira)'],['browsePress','Browse (premi)'],['master','Master'],['beats','FX Beats'],['wet','FX Wet/Dry'],['tap','Tap BPM'],
   ...FX_TYPES.map(t=>['fx:'+t,'FX '+t])];
@@ -1657,6 +1678,7 @@ $('aTest').onclick=async()=>{
 
 /* ===================== MIXER ===================== */
 const A=new Deck('A',1,'#3ea6ff'),B=new Deck('B',2,'#ff7a3d'),decks={A,B};FOCUS=A;
+wireWaveScrub(wav.A,A);wireWaveScrub(wav.B,B);
 document.querySelectorAll('.strip').forEach(s=>{
   const d=decks[s.dataset.d];
   s.innerHTML=`<div class="kg"><div class="klev"></div><div class="khi"></div><div class="kmid"></div><div class="klow"></div><div class="kflt"></div></div>
@@ -1812,6 +1834,7 @@ function tagMidi(){
     const u=$('fxu'+d.id);T(u.querySelector('.fxon'),p+'fxUp');T(u.querySelector('.kb'),'beats');T(u.querySelector('.kw'),'wet');
     u.querySelectorAll('.fxt button').forEach(b=>T(b,'fx:'+b.dataset.t))}
   T($('xf'),'xf');T($('kmaster'),'master');T($('kcuemix'),'cueMix');T($('tapb'),'tap');T(document.querySelector('.lt'),'browse');T(document.querySelector('.ltabs'),'browsePress');
+  T($('wA'),'A.seek');T($('wB'),'B.seek');
 }
 tagMidi();
 const LEARN={on:false,el:null};
