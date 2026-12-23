@@ -479,7 +479,7 @@ const css=c=>`rgb(${c&255},${c>>>8&255},${c>>>16&255})`;
 /* ===================== FX (come sul controller) =====================
    Un'unica sezione: scegli l'effetto (HPF, LPF, Flanger, Echo, Reverb, Phaser), BEATS e WET/DRY;
    ogni deck ha la sua leva: su = ON fisso, giù = ON finché tieni. Echo e Reverb lasciano la coda. */
-const FX_TYPES=['HPF','LPF','Flanger','Echo','Reverb','Phaser'];
+const FX_TYPES=['HPF','LPF','Flanger','Echo','Reverb','Phaser','Repeater','Cut','Double'];
 const DIVS=[.125,.25,.5,.75,1,2,4,8], DIVL=['⅛','¼','½','¾','1','2','4','8'];
 const IR=(()=>{const len=ac.sampleRate*2.6,b=ac.createBuffer(2,len,ac.sampleRate);
   for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3)}return b})();
@@ -517,6 +517,17 @@ class DeckFx{
     let n=this.in.connect(this.pS);
     for(let i=0;i<4;i++){const ap=ac.createBiquadFilter();ap.type='allpass';ap.frequency.value=900;ap.Q.value=.7;this.pLd.connect(ap.frequency);n=n.connect(ap)}
     n.connect(this.pW).connect(this.out);
+    // Repeater: delay con feedback 1 e dry azzerato = ripete gli ultimi N ms a tempo
+    this.repS=G(0);this.repD=ac.createDelay(4);this.repF=G(0);this.repW=G(0);
+    this.in.connect(this.repS).connect(this.repD);this.repD.connect(this.repF).connect(this.repD);this.repD.connect(this.repW).connect(this.out);
+    // Cut (Transform): gate quadrato a tempo — un oscillatore + wave shaper diventa uno 0/1 pilotato su un gain
+    this.cutS=G(0);this.cutG=G(0);this.cutW=G(0);
+    const cutShape=ac.createWaveShaper(),cs=new Float32Array(1024);for(let i=0;i<cs.length;i++)cs[i]=i<cs.length/2?0:1;cutShape.curve=cs;
+    this.cutL=ac.createOscillator();this.cutL.type='sawtooth';this.cutL.connect(cutShape).connect(this.cutG.gain);this.cutL.start();
+    this.in.connect(this.cutS).connect(this.cutG).connect(this.cutW).connect(this.out);
+    // Double: delay cortissimo (12-28 ms) sommato all'originale = suono raddoppiato/ispessito
+    this.dbS=G(0);this.dbD=ac.createDelay(.1);this.dbD.delayTime.value=.018;this.dbW=G(0);
+    this.in.connect(this.dbS).connect(this.dbD).connect(this.dbW).connect(this.out);
   }
   get active(){return this.on||this.hold}
   setOn(v){this.on=v;this.update();refreshFx();_mirror(this.d,o=>{if(o.fx.on!==v){o.fx.on=v;o.fx.update();refreshFx()}})}
@@ -534,6 +545,16 @@ class DeckFx{
     S(this.fS,act&&ty==='Flanger'?1:0);S(this.fF,ty==='Flanger'?.3+a*.55:0);S(this.fW,ty==='Flanger'?.5+a*.5:0);
     this.pL.frequency.setTargetAtTime(1/(beat*div*4),t,.05);this.pLd.gain.setTargetAtTime(300+a*1200,t,.05);
     S(this.pS,act&&ty==='Phaser'?1:0);S(this.pW,ty==='Phaser'?.4+a*.6:0);
+    // Repeater: finestra ripetuta = beat*div, feedback a 1 quando attivo, dry via "dry" generale
+    const rt=Math.min(3.9,Math.max(.03,beat*div));this.repD.delayTime.setTargetAtTime(rt,t,.01);
+    S(this.repS,act&&ty==='Repeater'?1:0);S(this.repF,act&&ty==='Repeater'?1:0);S(this.repW,ty==='Repeater'?.95:0);
+    S(this.dry,act&&(flt||ty==='Repeater'||ty==='Cut')?0:1);     // Repeater e Cut sostituiscono il dry
+    // Cut: gate quadrato, freq = 1/(beat*div); amt regola duty sconfinando su triangolare
+    const cf=1/(beat*div);this.cutL.frequency.setTargetAtTime(cf,t,.01);
+    S(this.cutS,act&&ty==='Cut'?1:0);S(this.cutW,ty==='Cut'?1:0);
+    // Double: delay 12-28 ms in base ad amt, wet = amt*0.9
+    this.dbD.delayTime.setTargetAtTime(.012+a*.016,t,.03);
+    S(this.dbS,act&&ty==='Double'?1:0);S(this.dbW,ty==='Double'?a*.9:0);
   }
 }
 let FX_LINK=false;
