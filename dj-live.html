@@ -63,9 +63,9 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,230px) minmax
 /* corpo del deck come sul controller: piatto + pitch a sinistra, comandi e pad a destra */
 .dbody{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;flex:1;min-height:0}
 .ctl{display:flex;flex-direction:column;gap:6px;justify-content:center;min-width:0}
-.body{display:flex;gap:8px;align-items:center;justify-content:center;min-height:0;height:100%}
-.platter{height:100%;max-height:300px;aspect-ratio:1;cursor:grab;touch-action:none}
-.pitchcol{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;color:var(--dim);height:100%;max-height:300px}
+.body{display:flex;gap:8px;align-items:center;justify-content:center;min-height:220px;height:100%}
+.platter{height:100%;min-height:200px;min-width:200px;max-height:300px;aspect-ratio:1;cursor:grab;touch-action:none}
+.pitchcol{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;color:var(--dim);min-height:200px;height:100%;max-height:300px}
 @media (max-width:1100px){.dbody{display:flex;flex-direction:column}.body{flex:1;min-height:160px}.platter{max-width:calc(100% - 64px)}}
 .pitchcol .range{padding:3px 6px;font-size:10px}
 .bend{display:flex;gap:3px} .bend button{padding:3px 7px;font-size:12px}
