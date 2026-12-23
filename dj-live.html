@@ -313,9 +313,10 @@ body.tablet .bpm{font-size:26px}
   <div class="lbar">
     <div class="ltabs">
       <button data-t="files" class="on">Files<i id="cF">0</i></button>
+      <button data-t="now">In corso<i id="cN">0</i></button>
       <button data-t="browse">Browse</button>
       <button data-t="prepare">Prepare<i id="cP">0</i></button>
-      <button data-t="history">History<i id="cH">0</i></button>
+      <button data-t="history">Suonati<i id="cH">0</i></button>
     </div>
     <div class="bands"></div>
     <input id="srch" type="search" placeholder="Cerca titolo o artista…">
@@ -1230,7 +1231,7 @@ function frame(){trackHands();drawHands();drawWave(A,wav.A);drawWave(B,wav.B);dr
 
 /* ===================== LIBRERIA ===================== */
 const LIB={tracks:[],prepare:[],history:[],tab:'files',band:null,q:'',sel:null,rowIds:[]};
-const TABS=['files','browse','prepare','history'];
+const TABS=['files','now','browse','prepare','history'];
 const BANDS=[['Tutti',null],['< 100',[0,100]],['100–120',[100,120]],['120–130',[120,130]],['130–150',[130,150]],['150+',[150,999]]];
 const byId=id=>LIB.tracks.find(t=>t.id===id);
 let TID=0,chain=Promise.resolve();
@@ -1257,9 +1258,11 @@ async function analyzeTrack(t){
 function renderLib(){
   const lib=$('lib');lib.classList.toggle('browse',LIB.tab==='browse');
   document.querySelectorAll('.ltabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===LIB.tab));
-  $('cF').textContent=LIB.tracks.length;$('cP').textContent=LIB.prepare.length;$('cH').textContent=LIB.history.length;
+  const nowList=[A,B].filter(d=>d.track).map(d=>d.track);
+  $('cF').textContent=LIB.tracks.length;$('cN').textContent=nowList.length;$('cP').textContent=LIB.prepare.length;$('cH').textContent=LIB.history.length;
   let rows;
   if(LIB.tab==='history')rows=LIB.history.map(h=>({t:h.t,n:h.at.toTimeString().slice(0,5)+' · '+h.deck}));
+  else if(LIB.tab==='now')rows=nowList.map(t=>({t,n:A.track===t?(A.playing?'▶ 1':'1'):(B.playing?'▶ 2':'2')}));
   else{let list=LIB.tab==='prepare'?LIB.prepare.map(byId).filter(Boolean):LIB.tracks;
     if(LIB.tab==='browse'&&LIB.band){const [a,b]=LIB.band;list=list.filter(t=>t.bpm&&t.bpm>=a&&t.bpm<b)}
     rows=list.map((t,i)=>({t,n:i+1}))}
@@ -1272,7 +1275,9 @@ function renderLib(){
       <td class="num">${bpm}</td><td class="num">${t.dur?fmtS(t.dur):''}</td>
       <td><div class="act"><button class="lA" data-load="A" title="Carica sul deck 1">1</button><button class="lB" data-load="B" title="Carica sul deck 2">2</button>
       <button data-prep title="${inP?'Togli da':'Aggiungi a'} Prepare">${inP?'−':'+'}</button></div></td></tr>`}).join('');
-  const msg={files:'Trascina qui i tuoi brani (MP3, WAV, M4A, FLAC…) o premi + Aggiungi brani',browse:'Nessun brano in questa fascia di BPM',
+  const msg={files:'Trascina qui i tuoi brani (MP3, WAV, M4A, FLAC…) o premi + FILE / + CARTELLA',
+    now:'Nessun brano caricato sui deck: premi 1 o 2 su un brano della libreria per caricarlo',
+    browse:'Nessun brano in questa fascia di BPM',
     prepare:'Prepare è vuoto: premi + su un brano per metterlo in coda',history:'Ancora nessun brano suonato in questa sessione'};
   $('empty').style.display=rows.length?'none':'grid';$('empty').textContent=q?'Nessun risultato':msg[LIB.tab];
 }
@@ -1766,7 +1771,7 @@ const setScfx=t=>{SCFX.type=SCFX.type===t&&t!=='FILTER'?'FILTER':t;          // 
   document.querySelectorAll('#scb button').forEach(b=>b.classList.toggle('on',b.dataset.t===SCFX.type));A.applyColor();B.applyColor()};
 $('scb').onclick=e=>{const b=e.target.closest('button');if(b)setScfx(b.dataset.t)};
 knob($('kParam'),{min:0,max:1,val:.5,def:.5,label:'Parameter',on:v=>{SCFX.param=v;A.applyColor();B.applyColor()}});
-setInterval(()=>{fxLcd(A);fxLcd(B)},500);
+setInterval(()=>{fxLcd(A);fxLcd(B);if(LIB.tab==='now')renderLib()},500);
 
 /* ===================== IMPOSTAZIONI: skin, tablet, schermo ===================== */
 const SET=(()=>{try{return JSON.parse(localStorage.getItem('djfly.settings')||'{}')}catch(e){return {}}})();
