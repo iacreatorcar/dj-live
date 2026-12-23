@@ -732,13 +732,16 @@ class Deck{
       if(t.dataset.m==='extra')return this.toggleExtra();this.setMode(t.dataset.m)});
     // Piatto a schermo: in modalità scratch afferra il disco (come il jog del controller)
     const ang=e=>{const b=this.pl.getBoundingClientRect();return Math.atan2(e.clientY-b.top-b.height/2,e.clientX-b.left-b.width/2)};
-    this.pl.onpointerdown=e=>{if(!this.buf)return;this.pl.setPointerCapture(e.pointerId);this.focus();this.drag={a:ang(e)};if(this.scratchOn)this.scratchStart()};
+    this.pl.onpointerdown=e=>{if(!this.buf)return;this.pl.setPointerCapture(e.pointerId);this.focus();
+      const hand=e.pointerId>=100;                     // mano virtuale: niente scratch, solo nudge morbido per accompagnare la battuta
+      this.drag={a:ang(e),hand};if(this.scratchOn&&!hand)this.scratchStart()};
     this.pl.onpointermove=e=>{const drag=this.drag;if(!drag)return;const a=ang(e);let d=a-drag.a;if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;drag.a=a;
       const dp=d/(2*Math.PI)*SPIN;
+      if(drag.hand){if(this.playing)this.jogBend(d*14);else this.seek(this.offset+dp*.4);return}   // mano: nudge più leggero (coeff 14 invece di 40) e seek rallentato
       if(this.scr)this.scratchMove(dp);
       else if(this.playing)this.jogBend(d*40);
       else this.seek(this.offset+dp)};
-    this.pl.onpointerup=this.pl.onpointercancel=()=>{if(!this.drag)return;this.drag=null;if(this.scr)this.scratchEnd()};
+    this.pl.onpointerup=this.pl.onpointercancel=()=>{if(!this.drag)return;const wasHand=this.drag.hand;this.drag=null;if(this.scr&&!wasHand)this.scratchEnd()};
   }
   async loadTrack(t){
     if(!t)return;
