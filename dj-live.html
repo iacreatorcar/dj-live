@@ -277,6 +277,7 @@ body.tablet .bpm{font-size:26px}
   <button id="bVoice" style="--c:#e04fa0" title="DEMO – comandi a voce (“play 1”, “stop 2”…). Solo dimostrativo: con la musica alta il microfono sente le casse">🎤 VOCE DEMO</button>
   <button id="hands" style="--c:#25f4ee" title="Controllo con le mani via webcam: pizzica pollice e indice per toccare">✋ MANI</button>
   <button id="tFx" class="on" title="Mostra/nascondi FX e sampler">FX</button>
+  <button id="fxLink" style="--c:#b86bff" title="Collega gli FX dei due deck: tipo, beats, wet e ON cambiano insieme">🔗 FX LINK</button>
   <button id="tLib" class="on" title="Mostra/nascondi libreria">LIBRERIA</button>
   <span class="sep"></span>
   <button id="qz" class="on" style="--c:var(--cue)" title="Cue, hot cue e loop agganciati alla battuta">QUANTIZE</button>
@@ -518,8 +519,8 @@ class DeckFx{
     n.connect(this.pW).connect(this.out);
   }
   get active(){return this.on||this.hold}
-  setOn(v){this.on=v;this.update();refreshFx()}
-  setHold(v){this.hold=v;this.update();refreshFx()}
+  setOn(v){this.on=v;this.update();refreshFx();_mirror(this.d,o=>{if(o.fx.on!==v){o.fx.on=v;o.fx.update();refreshFx()}})}
+  setHold(v){this.hold=v;this.update();refreshFx();_mirror(this.d,o=>{if(o.fx.hold!==v){o.fx.hold=v;o.fx.update();refreshFx()}})}
   update(){
     const t=ac.currentTime,d=this.d,beat=60/(d.bpm*d.base),div=DIVS[this.div],a=this.amt,ty=this.type,act=this.active,flt=ty==='HPF'||ty==='LPF';
     const S=(g,v)=>g.gain.setTargetAtTime(v,t,.015);
@@ -535,8 +536,10 @@ class DeckFx{
     S(this.pS,act&&ty==='Phaser'?1:0);S(this.pW,ty==='Phaser'?.4+a*.6:0);
   }
 }
-function setFxType(d,t){d.fx.type=t;d.fx.update();refreshFx()}
-function setFxDiv(d,i){d.fx.div=clamp(Math.round(i),0,DIVS.length-1);d.fx.update();refreshFx()}
+let FX_LINK=false;
+function _mirror(src,fn){if(FX_LINK&&!src._mir){const o=src===A?B:A;o._mir=true;try{fn(o)}finally{o._mir=false}}}
+function setFxType(d,t){d.fx.type=t;d.fx.update();refreshFx();_mirror(d,o=>setFxType(o,t))}
+function setFxDiv(d,i){d.fx.div=clamp(Math.round(i),0,DIVS.length-1);d.fx.update();refreshFx();_mirror(d,o=>{o.kBeats?.set?.(d.fx.div)})}
 function refreshFx(){
   for(const d of [A,B]){const u=$('fxu'+d.id);
     u.querySelectorAll('.fxt button').forEach(b=>b.classList.toggle('on',b.dataset.t===d.fx.type));
@@ -1722,7 +1725,7 @@ for(const d of [A,B]){                                   // unità FX del deck: 
     <button class="fxon" title="Effetto del deck ${d.num} acceso/spento (leva FX del controller)">ON</button>`;
   u.querySelector('.fxt').onclick=e=>{const b=e.target.closest('button');if(b){d.focus();setFxType(d,b.dataset.t)}};
   d.kBeats=knob(u.querySelector('.kb'),{min:0,max:DIVS.length-1,val:4,def:4,label:'Beats',on:v=>{const i=Math.round(v);if(i!==d.fx.div)setFxDiv(d,i)}});
-  d.kWet=knob(u.querySelector('.kw'),{min:0,max:1,val:.5,def:.5,label:'Wet/Dry',on:v=>{d.fx.amt=v;d.fx.update()}});
+  d.kWet=knob(u.querySelector('.kw'),{min:0,max:1,val:.5,def:.5,label:'Wet/Dry',on:v=>{d.fx.amt=v;d.fx.update();_mirror(d,o=>o.kWet?.set?.(v))}});
   u.querySelector('.fxon').onclick=()=>d.fx.setOn(!d.fx.on);
 }
 $('tapb').onclick=()=>{const d=FOCUS||A;if(anyShift()){d.resetBpm();clearUiShift()}else d.tap()};
@@ -1730,6 +1733,12 @@ $('smp').innerHTML=[0,1,2,3].map(i=>`<button title="Suona · Shift = carica il b
 [...$('smp').children].forEach((b,i)=>b.onclick=()=>{SAMPLER.pad(i,anyShift());clearUiShift()});
 knob($('kSmp'),{min:0,max:1,val:.8,def:.8,label:'Vol',on:v=>SAMPLER.g.gain.setTargetAtTime(v,ac.currentTime,.02)});
 $('tFx').onclick=()=>$('tFx').classList.toggle('on',!document.body.classList.toggle('nofx'));
+if(SET.fxLink){FX_LINK=true;$('fxLink').classList.add('on')}
+$('fxLink').onclick=()=>{FX_LINK=!FX_LINK;$('fxLink').classList.toggle('on',FX_LINK);SET.fxLink=FX_LINK;saveSet();
+  toast(FX_LINK?'FX collegati: deck 1 ↔ deck 2':'FX indipendenti');
+  if(FX_LINK){                                         // allinea subito B ad A
+    setFxType(B,A.fx.type);B.kBeats?.set?.(A.fx.div);B.kWet?.set?.(A.fx.amt);
+    if(B.fx.on!==A.fx.on){B.fx.on=A.fx.on;B.fx.update();refreshFx()}}};
 $('tLib').onclick=()=>$('tLib').classList.toggle('on',!document.body.classList.toggle('nolib'));
 
 /* ===================== COLOR FX (pannello club) ===================== */
