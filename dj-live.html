@@ -318,7 +318,7 @@ body.tablet .bpm{font-size:26px}
     </div>
     <div class="bands"></div>
     <input id="srch" type="search" placeholder="Cerca titolo o artista…">
-    <button id="add">+ AGGIUNGI BRANI</button><input type="file" id="libf" accept="audio/*" multiple hidden>
+    <button id="add">+ FILE</button><button id="addFld">+ CARTELLA</button><button id="addDir" title="Apri una cartella dal disco (Chrome/Edge). I file restano sul tuo computer.">+ DA DISCO</button><input type="file" id="libf" accept="audio/*,.mp3,.wav,.m4a,.aac,.flac,.ogg,.opus,.oga,.aif,.aiff,.webm,.mp4,.3gp,.caf,.weba" multiple hidden><input type="file" id="libd" webkitdirectory directory multiple hidden>
   </div>
   <div class="lt">
     <table><thead><tr><th>#</th><th>Titolo</th><th>Artista</th><th>BPM</th><th>Durata</th><th>Carica</th></tr></thead><tbody id="rows"></tbody></table>
@@ -740,7 +740,7 @@ class Deck{
       }
       this.refresh();renderLib();
       setTimeout(()=>this.buf===buf&&this.ensureRev(),400);              // buffer al contrario per scratch e censor
-    }catch(e){this.q('.title').textContent='Formato non supportato: '+t.title}
+    }catch(e){this.q('.title').textContent='Formato non supportato: '+t.title+(t.err?' ('+t.err+')':'')}
   }
   applyGain(){const t=this.track;this.tg.gain.setTargetAtTime(AUTO_GAIN&&t&&t.agDb!=null?Math.pow(10,t.agDb/20):1,ac.currentTime,.05)}
   /* Slip (software DJ): durante scratch/hot cue/loop la traccia "continua" in silenzio; alla fine si riprende da lì */
@@ -1215,7 +1215,10 @@ function cacheBuf(t,b){BUFS.delete(t.id);BUFS.set(t.id,b);while(BUFS.size>4)BUFS
 async function getBuf(t){let b=BUFS.get(t.id);if(!b)b=await ac.decodeAudioData(await t.file.arrayBuffer());cacheBuf(t,b);return b}
 function addFiles(files){
   const out=[];
-  for(const f of files){if(!/^audio\//.test(f.type)&&!/\.(mp3|wav|m4a|aac|flac|ogg|opus|aiff?)$/i.test(f.name))continue;
+  for(const f of files){
+    const isAudio=/^audio\//.test(f.type)||/^video\/(mp4|webm|3gpp)$/.test(f.type);
+    const isExt=/\.(mp3|wav|wave|m4a|m4b|aac|flac|ogg|oga|opus|aif|aiff|aifc|webm|weba|mp4|3gp|3gpp|caf|wma|alac)$/i.test(f.name);
+    if(!isAudio&&!isExt)continue;
     const name=f.name.replace(/\.[^.]+$/,''),m=name.split(/\s+[-–]\s+/);
     const t={id:++TID,file:f,title:m.length>1?m.slice(1).join(' - '):name,artist:m.length>1?m[0]:'',bpm:null,dur:null,state:'wait',played:false};
     const p=chain.then(()=>analyzeTrack(t));chain=p.catch(()=>{});t.ready=p;
@@ -1225,7 +1228,7 @@ async function analyzeTrack(t){
   t.state='busy';renderLib();await new Promise(r=>setTimeout(r,20));
   try{const buf=await ac.decodeAudioData(await t.file.arrayBuffer());
     Object.assign(t,analyze(buf),computePeaks(buf),{dur:buf.duration,state:'ok'});cacheBuf(t,buf)}
-  catch(e){t.state='err'}
+  catch(e){t.state='err';t.err=e?.message||'formato non supportato dal browser'}
   renderLib()}
 function renderLib(){
   const lib=$('lib');lib.classList.toggle('browse',LIB.tab==='browse');
@@ -1268,6 +1271,17 @@ document.querySelector('.bands').onclick=e=>{const b=e.target.closest('button');
   document.querySelectorAll('.bands button').forEach(x=>x.classList.toggle('on',x===b));renderLib()};
 $('add').onclick=()=>$('libf').click();
 $('libf').onchange=e=>{addFiles(e.target.files);e.target.value=''};
+$('addFld').onclick=()=>$('libd').click();
+$('libd').onchange=e=>{const n=addFiles(e.target.files).length;toast(`Cartella: ${n} brano${n===1?'':'i'} aggiunto${n===1?'':'i'}`);e.target.value=''};
+$('addDir').onclick=async()=>{
+  if(!window.showDirectoryPicker)return toast('Serve Chrome o Edge aggiornato');
+  try{const dir=await window.showDirectoryPicker({mode:'read'});const files=[];
+    async function walk(h){for await(const [n,e] of h.entries()){
+      if(e.kind==='file'){if(/\.(mp3|wav|m4a|aac|flac|ogg|opus|oga|aif|aiff|webm|mp4|3gp|caf|weba|wma|alac)$/i.test(n)){try{files.push(await e.getFile())}catch(_){}}}
+      else if(e.kind==='directory')await walk(e)}}
+    await walk(dir);const n=addFiles(files).length;
+    toast(`${dir.name}: ${n} brano${n===1?'':'i'} aggiunto${n===1?'':'i'} (sottocartelle incluse)`)}
+  catch(e){if(e.name!=='AbortError')toast('Cartella non leggibile: '+e.message)}};
 const rowsEl=$('rows');
 rowsEl.onclick=e=>{const tr=e.target.closest('tr');if(!tr)return;const t=byId(+tr.dataset.id),b=e.target.closest('button');
   if(!b){LIB.sel=t.id;return renderLib()}
