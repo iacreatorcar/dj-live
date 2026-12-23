@@ -41,8 +41,11 @@
   .card{
     max-width:720px;width:100%;background:var(--card);border:1px solid var(--line);
     border-radius:20px;padding:40px clamp(24px,5vw,48px);
-    box-shadow:0 30px 80px #0008
+    box-shadow:0 30px 80px #0008;position:relative
   }
+  .lang{position:absolute;top:16px;right:16px;display:flex;gap:4px;background:#0d1016;border:1px solid var(--line);border-radius:10px;padding:3px;z-index:2}
+  .lang button{background:transparent;color:var(--muted);border:0;padding:6px 10px;border-radius:7px;font:700 11px/1 var(--sans);letter-spacing:.08em;cursor:pointer}
+  .lang button.on{background:var(--d1);color:#0b0d11}
   .logo{
     width:72px;height:72px;border-radius:18px;background:#0d0d0f;
     display:grid;place-items:center;margin-bottom:24px;border:1px solid var(--line)
@@ -75,6 +78,10 @@
 </head>
 <body>
 <main class="card">
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-lang="it" class="on">IT</button>
+    <button type="button" data-lang="en">EN</button>
+  </div>
   <div class="logo">
     <svg viewBox="0 0 512 512" aria-hidden="true">
       <rect width="512" height="512" rx="96" fill="#0d0d0f"/>
@@ -86,34 +93,67 @@
     </svg>
   </div>
 
-  <div class="by">di DJ Fly · early access</div>
+  <div class="by" data-i="by">di DJ Fly · early access</div>
   <h1>Drop<span>Deck</span></h1>
-  <p class="lead">Console DJ a due deck direttamente nel browser. Controller MIDI, touch, tastiera o gesti della mano. Sync preciso, effetti per deck, cuffia separata. Niente installazioni.</p>
+  <p class="lead" data-i="lead">Console DJ a due deck direttamente nel browser. Controller MIDI, touch, tastiera o gesti della mano. Sync preciso, effetti per deck, cuffia separata. Niente installazioni.</p>
 
   <div class="cta">
-    <a class="btn primary" href="dj-live.html">Apri la console</a>
-    <a class="btn" href="landing/">Presentazione completa</a>
-    <a class="btn" href="docs/SCHEDA_TECNICA.html">Scheda tecnica</a>
+    <a class="btn primary" href="dj-live.html" data-i="cta.open">Apri la console</a>
+    <a class="btn" href="landing/" data-i="cta.landing">Presentazione completa</a>
+    <a class="btn" href="docs/SCHEDA_TECNICA.html" data-i="cta.specs">Scheda tecnica</a>
     <a class="btn" href="https://github.com/iacreatorcar/dj-live" target="_blank" rel="noopener">GitHub</a>
   </div>
 
   <div class="grid">
-    <div class="f"><b>Due deck</b><span>BPM al centesimo, waveform, hot cue, loop, scratch.</span></div>
-    <div class="f"><b>Sync</b><span>Tempo + fase con correzione continua.</span></div>
-    <div class="f"><b>FX per deck</b><span>HPF, LPF, Flanger, Echo, Reverb, Phaser + Color FX.</span></div>
-    <div class="f"><b>MIDI</b><span>Preset incorporato + LEARN per qualsiasi controller.</span></div>
-    <div class="f"><b>Cuffia separata</b><span>Scheda 4 canali: master 1-2, cue 3-4, CUE MIX.</span></div>
-    <div class="f"><b>REC</b><span>Registrazione del mix in WAV 16 bit.</span></div>
+    <div class="f"><b data-i="f1.t">Due deck</b><span data-i="f1.d">BPM al centesimo, waveform, hot cue, loop, scratch.</span></div>
+    <div class="f"><b data-i="f2.t">Sync</b><span data-i="f2.d">Tempo + fase con correzione continua.</span></div>
+    <div class="f"><b data-i="f3.t">FX per deck</b><span data-i="f3.d">HPF, LPF, Flanger, Echo, Reverb, Phaser + Color FX.</span></div>
+    <div class="f"><b data-i="f4.t">MIDI</b><span data-i="f4.d">Preset incorporato + LEARN per qualsiasi controller.</span></div>
+    <div class="f"><b data-i="f5.t">Cuffia separata</b><span data-i="f5.d">Scheda 4 canali: master 1-2, cue 3-4, CUE MIX.</span></div>
+    <div class="f"><b data-i="f6.t">REC</b><span data-i="f6.d">Registrazione del mix in WAV 16 bit.</span></div>
   </div>
 
-  <div class="tip">
+  <div class="tip" data-i-html="tip">
     <b>Suggerimento:</b> apri in <b>Chrome</b> o <b>Edge</b> (serve Web MIDI). Collega il controller via USB <em>prima</em> di aprire la console. Da Windows chiudi gli altri programmi DJ: la porta MIDI è usabile da un solo processo.
   </div>
 
   <div class="foot">
-    <span>© 2026 DropDeck — di DJ Fly</span>
-    <span>v1.0 · early access</span>
+    <span data-i="foot.c">© 2026 DropDeck — di DJ Fly</span>
+    <span data-i="foot.v">v1.0 · early access</span>
   </div>
 </main>
+<script>
+const EN = {
+  'by':'by DJ Fly · early access',
+  'lead':'Dual-deck DJ console right in the browser. MIDI controller, touch, keyboard or hand gestures. Precise sync, per-deck FX, separate cue. Zero install.',
+  'cta.open':'Open console',
+  'cta.landing':'Full presentation',
+  'cta.specs':'Tech sheet',
+  'f1.t':'Dual deck','f1.d':'Hundredth-precision BPM, waveform, hot cue, loop, scratch.',
+  'f2.t':'Sync','f2.d':'Tempo + phase with continuous correction.',
+  'f3.t':'Per-deck FX','f3.d':'HPF, LPF, Flanger, Echo, Reverb, Phaser + Color FX.',
+  'f4.t':'MIDI','f4.d':'Built-in preset + LEARN for any controller.',
+  'f5.t':'Separate cue','f5.d':'4-channel card: master 1-2, cue 3-4, CUE MIX.',
+  'f6.t':'REC','f6.d':'Mix recording in 16-bit WAV.',
+  'tip':'<b>Tip:</b> open in <b>Chrome</b> or <b>Edge</b> (Web MIDI required). Plug the controller via USB <em>before</em> opening the console. On Windows close other DJ software: the MIDI port can only be used by one process.',
+  'foot.c':'© 2026 DropDeck — by DJ Fly',
+  'foot.v':'v1.0 · early access'
+};
+const IT = {};
+document.querySelectorAll('[data-i]').forEach(el => IT[el.dataset.i] = el.textContent);
+document.querySelectorAll('[data-i-html]').forEach(el => IT[el.dataset.iHtml] = el.innerHTML);
+function setLang(l){
+  const dict = l === 'en' ? EN : IT;
+  document.documentElement.lang = l;
+  document.querySelectorAll('[data-i]').forEach(el => { const v = dict[el.dataset.i]; if (v !== undefined) el.textContent = v; });
+  document.querySelectorAll('[data-i-html]').forEach(el => { const v = dict[el.dataset.iHtml]; if (v !== undefined) el.innerHTML = v; });
+  document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.lang === l));
+  try { localStorage.setItem('flydj.lang', l); } catch(e){}
+}
+document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+let saved = null; try { saved = localStorage.getItem('flydj.lang'); } catch(e){}
+const initial = saved || ((navigator.language||'it').toLowerCase().startsWith('en') ? 'en' : 'it');
+setLang(initial);
+</script>
 </body>
 </html>

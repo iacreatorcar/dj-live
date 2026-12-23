@@ -22,7 +22,6 @@
 body{background:var(--bg);color:var(--fg);font:15px/1.6 var(--body);margin:0}
 .wrap{max-width:1180px;margin:0 auto;padding-inline:clamp(16px,4vw,40px);padding-block:32px 72px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:48px}
 @media (max-width:980px){.wrap{grid-template-columns:minmax(0,1fr);gap:24px}}
-/* indice */
 nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 24px);align-self:start;font-size:13px}
 nav.toc .tt{font:800 11px/1 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
 nav.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:2px;counter-reset:s}
@@ -30,16 +29,17 @@ nav.toc a{display:flex;gap:10px;color:var(--fg);text-decoration:none;padding:4px
 nav.toc a:hover,nav.toc a:focus-visible{background:var(--soft);outline:none}
 nav.toc a span{font:600 11px/1.9 var(--mono);color:var(--muted);min-width:20px}
 @media (max-width:980px){nav.toc{position:static}nav.toc ol{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}}
-/* testata */
-header.doc{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;padding-bottom:24px;border-bottom:2px solid var(--fg)}
+header.doc{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;padding-bottom:24px;border-bottom:2px solid var(--fg);position:relative}
 @media (max-width:700px){header.doc{grid-template-columns:minmax(0,1fr)}}
+.lang{position:absolute;top:0;right:0;display:flex;gap:4px;background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:3px}
+.lang button{background:transparent;color:var(--muted);border:0;padding:5px 9px;border-radius:5px;font:700 10px/1 var(--display);letter-spacing:.1em;cursor:pointer}
+.lang button.on{background:var(--accent);color:var(--paper)}
 .eyebrow{font:700 11px/1 var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 h1{font:900 clamp(34px,6vw,58px)/.95 var(--display);font-variation-settings:"wdth" 118;letter-spacing:-.01em;margin:10px 0 12px;text-wrap:balance}
 h1 em{font-style:normal;color:var(--deck2)}
 .lede{max-width:62ch;color:var(--muted);margin:0}
 .meta{display:grid;grid-template-columns:auto auto;gap:4px 16px;font:500 12px/1.5 var(--mono);color:var(--muted);white-space:nowrap}
 .meta b{color:var(--fg);font-weight:600}
-/* sezioni */
 main{min-width:0;display:grid;gap:56px}
 section{scroll-margin-top:24px;display:grid;gap:14px;min-width:0}
 h2{font:800 24px/1.15 var(--display);font-variation-settings:"wdth" 112;margin:0;display:flex;gap:12px;align-items:baseline;text-wrap:balance}
@@ -51,7 +51,6 @@ ul.clean{margin:0;padding-left:18px;display:grid;gap:4px;max-width:70ch}
 ol.steps{margin:0;padding:0;list-style:none;display:grid;gap:10px;counter-reset:st;max-width:72ch}
 ol.steps li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:start}
 ol.steps li::before{counter-increment:st;content:counter(st);font:700 13px/30px var(--mono);text-align:center;border:1.5px solid var(--fg);border-radius:50%;width:30px;height:30px}
-/* tabelle */
 .tbl{overflow-x:auto;border:1px solid var(--rule);border-radius:8px;background:var(--paper)}
 table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--rule)}
@@ -62,7 +61,6 @@ td.wrap{white-space:normal}
 kbd,code{font:600 12.5px/1 var(--mono);background:var(--soft);border:1px solid var(--rule);border-bottom-width:2px;border-radius:4px;padding:2px 6px;white-space:nowrap;color:var(--fg)}
 code{border-bottom-width:1px;font-weight:500}
 .d1{color:var(--deck1);font-weight:700}.d2{color:var(--deck2);font-weight:700}
-/* note */
 .note{border-left:3px solid var(--cue);background:var(--paper);padding:10px 14px;border-radius:0 6px 6px 0;max-width:72ch;font-size:14px}
 .note.warn{border-left-color:var(--warn)} .note.ok{border-left-color:var(--ok)}
 .note b{font-family:var(--display);letter-spacing:.02em}
@@ -80,299 +78,441 @@ html{scroll-behavior:smooth}
 
 <div class="wrap">
   <header class="doc">
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="it" class="on">IT</button>
+      <button type="button" data-lang="en">EN</button>
+    </div>
     <div>
-      <div class="eyebrow">Scheda tecnica e manuale d'uso</div>
+      <div class="eyebrow" data-i="hdr.eye">Scheda tecnica e manuale d'uso</div>
       <h1>Drop<em>Deck</em></h1>
-      <p class="lede">Console DJ a due deck che gira nel browser, pensata per il controller FX-2. Si usa con il controller, con lo schermo touch, con la tastiera, con i gesti delle mani davanti alla webcam e, in modalità dimostrativa, con la voce.</p>
+      <p class="lede" data-i="hdr.lede">Console DJ a due deck che gira nel browser, pensata per il controller FX-2. Si usa con il controller, con lo schermo touch, con la tastiera, con i gesti delle mani davanti alla webcam e, in modalità dimostrativa, con la voce.</p>
     </div>
     <div class="meta">
-      <span>Versione</span><b>1.0 · ottobre 2026</b>
-      <span>File</span><b>dj-live.html</b>
-      <span>Browser</span><b>Chrome / Edge</b>
-      <span>Controller</span><b>controller FX-2</b>
+      <span data-i="hdr.vLbl">Versione</span><b data-i="hdr.vVal">1.0 · ottobre 2026</b>
+      <span data-i="hdr.fLbl">File</span><b>dj-live.html</b>
+      <span data-i="hdr.bLbl">Browser</span><b>Chrome / Edge</b>
+      <span data-i="hdr.cLbl">Controller</span><b data-i="hdr.cVal">controller FX-2</b>
     </div>
   </header>
 
   <nav class="toc" aria-label="Indice">
-    <div class="tt">Indice</div>
+    <div class="tt" data-i="toc.t">Indice</div>
     <ol>
-      <li><a href="#specifiche"><span>01</span>Specifiche</a></li>
-      <li><a href="#avvio"><span>02</span>Avvio rapido</a></li>
-      <li><a href="#schermo"><span>03</span>Lo schermo</a></li>
-      <li><a href="#deck"><span>04</span>Deck</a></li>
-      <li><a href="#pad"><span>05</span>Pad e loop</a></li>
-      <li><a href="#mixer"><span>06</span>Mixer, FX, sampler</a></li>
-      <li><a href="#libreria"><span>07</span>Libreria e REC</a></li>
-      <li><a href="#controller"><span>08</span>Controller</a></li>
-      <li><a href="#audio"><span>09</span>Casse e cuffia</a></li>
-      <li><a href="#gesti"><span>10</span>Gesti delle mani</a></li>
-      <li><a href="#voce"><span>11</span>Comandi vocali</a></li>
-      <li><a href="#tastiera"><span>12</span>Tastiera</a></li>
-      <li><a href="#impostazioni"><span>13</span>Impostazioni e tablet</a></li>
-      <li><a href="#problemi"><span>14</span>Risoluzione problemi</a></li>
-      <li><a href="#limiti"><span>15</span>Limiti noti</a></li>
+      <li><a href="#specifiche"><span>01</span><span data-i="toc.1">Specifiche</span></a></li>
+      <li><a href="#avvio"><span>02</span><span data-i="toc.2">Avvio rapido</span></a></li>
+      <li><a href="#schermo"><span>03</span><span data-i="toc.3">Lo schermo</span></a></li>
+      <li><a href="#deck"><span>04</span><span data-i="toc.4">Deck</span></a></li>
+      <li><a href="#pad"><span>05</span><span data-i="toc.5">Pad e loop</span></a></li>
+      <li><a href="#mixer"><span>06</span><span data-i="toc.6">Mixer, FX, sampler</span></a></li>
+      <li><a href="#libreria"><span>07</span><span data-i="toc.7">Libreria e REC</span></a></li>
+      <li><a href="#controller"><span>08</span><span data-i="toc.8">Controller</span></a></li>
+      <li><a href="#audio"><span>09</span><span data-i="toc.9">Casse e cuffia</span></a></li>
+      <li><a href="#gesti"><span>10</span><span data-i="toc.10">Gesti delle mani</span></a></li>
+      <li><a href="#voce"><span>11</span><span data-i="toc.11">Comandi vocali</span></a></li>
+      <li><a href="#tastiera"><span>12</span><span data-i="toc.12">Tastiera</span></a></li>
+      <li><a href="#impostazioni"><span>13</span><span data-i="toc.13">Impostazioni e tablet</span></a></li>
+      <li><a href="#problemi"><span>14</span><span data-i="toc.14">Risoluzione problemi</span></a></li>
+      <li><a href="#limiti"><span>15</span><span data-i="toc.15">Limiti noti</span></a></li>
     </ol>
   </nav>
 
   <main>
-    <!-- 01 -->
     <section id="specifiche">
-      <h2><span class="n">01</span>Specifiche</h2>
+      <h2><span class="n">01</span><span data-i="s1.t">Specifiche</span></h2>
       <div class="tbl"><table>
-        <tr><th>Voce</th><th>Valore</th></tr>
-        <tr><td>Piattaforma</td><td class="wrap">Pagina web unica, nessuna installazione. Windows, macOS, Android (Samsung Tab). Installabile come app quando è online in HTTPS.</td></tr>
-        <tr><td>Browser</td><td class="wrap">Google Chrome o Microsoft Edge aggiornati (servono Web MIDI e Web Audio).</td></tr>
-        <tr><td>Deck</td><td class="wrap">2 deck, BPM analizzato al centesimo, beat grid, waveform colorata per frequenza (rosso bassi, verde medi, blu alti).</td></tr>
-        <tr><td>Sync</td><td class="wrap">Aggancio di tempo e battuta con correzione continua (al massimo ±0,6% di velocità, non udibile); half/double tempo (70↔140).</td></tr>
-        <tr><td>Pitch</td><td class="wrap">Range ±8%, ±16%, ±50%.</td></tr>
-        <tr><td>Formati audio</td><td class="wrap">MP3, WAV, M4A/AAC, FLAC, OGG, OPUS; AIFF dove il browser lo supporta.</td></tr>
-        <tr><td>Uscita audio</td><td class="wrap">Stereo, oppure 4 canali con scheda DJ (casse 1-2, cuffia 3-4) e CUE MIX software.</td></tr>
-        <tr><td>Registrazione</td><td class="wrap">Mix in WAV 16 bit stereo, circa 600 MB per ora.</td></tr>
-        <tr><td>Controller</td><td class="wrap">controller FX-2 con preset incorporato; qualsiasi controller MIDI tramite LEARN.</td></tr>
-        <tr><td>Gesti</td><td class="wrap">Webcam + riconoscimento delle mani elaborato sul dispositivo (fino a 2 mani).</td></tr>
-        <tr><td>Voce <span class="tag demo">demo</span></td><td class="wrap">Riconoscimento vocale di Chrome in italiano, circa 1 s di latenza, richiede internet.</td></tr>
+        <tr><th data-i="s1.h1">Voce</th><th data-i="s1.h2">Valore</th></tr>
+        <tr><td data-i="s1.r1a">Piattaforma</td><td class="wrap" data-i="s1.r1b">Pagina web unica, nessuna installazione. Windows, macOS, Android (Samsung Tab). Installabile come app quando è online in HTTPS.</td></tr>
+        <tr><td data-i="s1.r2a">Browser</td><td class="wrap" data-i="s1.r2b">Google Chrome o Microsoft Edge aggiornati (servono Web MIDI e Web Audio).</td></tr>
+        <tr><td data-i="s1.r3a">Deck</td><td class="wrap" data-i="s1.r3b">2 deck, BPM analizzato al centesimo, beat grid, waveform colorata per frequenza (rosso bassi, verde medi, blu alti).</td></tr>
+        <tr><td data-i="s1.r4a">Sync</td><td class="wrap" data-i="s1.r4b">Aggancio di tempo e battuta con correzione continua (al massimo ±0,6% di velocità, non udibile); half/double tempo (70↔140).</td></tr>
+        <tr><td data-i="s1.r5a">Pitch</td><td class="wrap" data-i="s1.r5b">Range ±8%, ±16%, ±50%.</td></tr>
+        <tr><td data-i="s1.r6a">Formati audio</td><td class="wrap" data-i="s1.r6b">MP3, WAV, M4A/AAC, FLAC, OGG, OPUS; AIFF dove il browser lo supporta.</td></tr>
+        <tr><td data-i="s1.r7a">Uscita audio</td><td class="wrap" data-i="s1.r7b">Stereo, oppure 4 canali con scheda DJ (casse 1-2, cuffia 3-4) e CUE MIX software.</td></tr>
+        <tr><td data-i="s1.r8a">Registrazione</td><td class="wrap" data-i="s1.r8b">Mix in WAV 16 bit stereo, circa 600 MB per ora.</td></tr>
+        <tr><td data-i="s1.r9a">Controller</td><td class="wrap" data-i="s1.r9b">controller FX-2 con preset incorporato; qualsiasi controller MIDI tramite LEARN.</td></tr>
+        <tr><td data-i="s1.r10a">Gesti</td><td class="wrap" data-i="s1.r10b">Webcam + riconoscimento delle mani elaborato sul dispositivo (fino a 2 mani).</td></tr>
+        <tr><td data-i-html="s1.r11a">Voce <span class="tag demo">demo</span></td><td class="wrap" data-i="s1.r11b">Riconoscimento vocale di Chrome in italiano, circa 1 s di latenza, richiede internet.</td></tr>
       </table></div>
     </section>
 
-    <!-- 02 -->
     <section id="avvio">
-      <h2><span class="n">02</span>Avvio rapido</h2>
+      <h2><span class="n">02</span><span data-i="s2.t">Avvio rapido</span></h2>
       <ol class="steps">
-        <li><div><b>Chiudi gli altri programmi DJ</b>. Su Windows il controller può essere usato da un solo programma alla volta.</div></li>
-        <li><div>Collega il controller via USB, poi apri <code>dj-live.html</code> in <b>Chrome</b> con doppio clic. Evita l'anteprima di VS Code e le finestre in incognito: lì le impostazioni non restano salvate.</div></li>
-        <li><div>Premi <kbd>🎛 MIDI</kbd> e consenti l'accesso MIDI. Con una mappa vuota il preset del controller si carica da solo; altrimenti premi <kbd>PRESET CONTROLLER</kbd>.</div></li>
-        <li><div>Nello stesso pannello premi <kbd>🔊 TEST AUDIO</kbd>: senti un bip sulle casse e uno in cuffia.</div></li>
-        <li><div>Premi <kbd>+ AGGIUNGI BRANI</kbd> (o trascina i file nella libreria). L'analisi dei BPM parte da sola.</div></li>
-        <li><div>Seleziona un brano e premi <b>LOAD</b> sul deck, poi <b>PLAY</b>. Carica il secondo brano sull'altro deck e premi <b>SYNC</b>.</div></li>
+        <li><div data-i-html="s2.i1"><b>Chiudi gli altri programmi DJ</b>. Su Windows il controller può essere usato da un solo programma alla volta.</div></li>
+        <li><div data-i-html="s2.i2">Collega il controller via USB, poi apri <code>dj-live.html</code> in <b>Chrome</b> con doppio clic. Evita l'anteprima di VS Code e le finestre in incognito: lì le impostazioni non restano salvate.</div></li>
+        <li><div data-i-html="s2.i3">Premi <kbd>🎛 MIDI</kbd> e consenti l'accesso MIDI. Con una mappa vuota il preset del controller si carica da solo; altrimenti premi <kbd>PRESET CONTROLLER</kbd>.</div></li>
+        <li><div data-i-html="s2.i4">Nello stesso pannello premi <kbd>🔊 TEST AUDIO</kbd>: senti un bip sulle casse e uno in cuffia.</div></li>
+        <li><div data-i-html="s2.i5">Premi <kbd>+ AGGIUNGI BRANI</kbd> (o trascina i file nella libreria). L'analisi dei BPM parte da sola.</div></li>
+        <li><div data-i-html="s2.i6">Seleziona un brano e premi <b>LOAD</b> sul deck, poi <b>PLAY</b>. Carica il secondo brano sull'altro deck e premi <b>SYNC</b>.</div></li>
       </ol>
     </section>
 
-    <!-- 03 -->
     <section id="schermo">
-      <h2><span class="n">03</span>Lo schermo</h2>
-      <p>Dall'alto in basso: barra comandi, waveform dei due deck, deck 1 · mixer · deck 2, effetti e sampler, libreria.</p>
+      <h2><span class="n">03</span><span data-i="s3.t">Lo schermo</span></h2>
+      <p data-i="s3.p">Dall'alto in basso: barra comandi, waveform dei due deck, deck 1 · mixer · deck 2, effetti e sampler, libreria.</p>
       <div class="tbl"><table>
-        <tr><th>Tasto in alto</th><th>Funzione</th></tr>
-        <tr><td>● REC</td><td class="wrap">Avvia e ferma la registrazione del mix; alla fine scarica il WAV.</td></tr>
-        <tr><td>AUTO GAIN</td><td class="wrap">Porta i brani a un volume medio simile (correzione da −9 a +6 dB).</td></tr>
-        <tr><td>⚙</td><td class="wrap">Impostazioni: skin, tablet, mani, voce.</td></tr>
-        <tr><td>🎯 LEARN</td><td class="wrap">Collega i comandi del controller toccandoli sullo schermo.</td></tr>
-        <tr><td>🎛 MIDI</td><td class="wrap">Stato del controller, preset, configurazione guidata, uscita audio, TEST AUDIO, monitor.</td></tr>
-        <tr><td>🎤 VOCE DEMO</td><td class="wrap">Comandi vocali dimostrativi.</td></tr>
-        <tr><td>✋ MANI</td><td class="wrap">Controllo con i gesti davanti alla webcam.</td></tr>
-        <tr><td>FX · LIBRERIA</td><td class="wrap">Mostrano o nascondono la sezione effetti e la libreria.</td></tr>
-        <tr><td>QUANTIZE</td><td class="wrap">Cue, hot cue e loop agganciati alla battuta.</td></tr>
-        <tr><td>Cue Mix · Master</td><td class="wrap">Mix della cuffia (sinistra solo CUE, destra solo master) e volume generale.</td></tr>
+        <tr><th data-i="s3.h1">Tasto in alto</th><th data-i="s3.h2">Funzione</th></tr>
+        <tr><td>● REC</td><td class="wrap" data-i="s3.r1">Avvia e ferma la registrazione del mix; alla fine scarica il WAV.</td></tr>
+        <tr><td>AUTO GAIN</td><td class="wrap" data-i="s3.r2">Porta i brani a un volume medio simile (correzione da −9 a +6 dB).</td></tr>
+        <tr><td>⚙</td><td class="wrap" data-i="s3.r3">Impostazioni: skin, tablet, mani, voce.</td></tr>
+        <tr><td>🎯 LEARN</td><td class="wrap" data-i="s3.r4">Collega i comandi del controller toccandoli sullo schermo.</td></tr>
+        <tr><td>🎛 MIDI</td><td class="wrap" data-i="s3.r5">Stato del controller, preset, configurazione guidata, uscita audio, TEST AUDIO, monitor.</td></tr>
+        <tr><td data-i="s3.r6a">🎤 VOCE DEMO</td><td class="wrap" data-i="s3.r6">Comandi vocali dimostrativi.</td></tr>
+        <tr><td data-i="s3.r7a">✋ MANI</td><td class="wrap" data-i="s3.r7">Controllo con i gesti davanti alla webcam.</td></tr>
+        <tr><td data-i="s3.r8a">FX · LIBRERIA</td><td class="wrap" data-i="s3.r8">Mostrano o nascondono la sezione effetti e la libreria.</td></tr>
+        <tr><td>QUANTIZE</td><td class="wrap" data-i="s3.r9">Cue, hot cue e loop agganciati alla battuta.</td></tr>
+        <tr><td data-i="s3.r10a">Cue Mix · Master</td><td class="wrap" data-i="s3.r10">Mix della cuffia (sinistra solo CUE, destra solo master) e volume generale.</td></tr>
       </table></div>
     </section>
 
-    <!-- 04 -->
     <section id="deck">
-      <h2><span class="n">04</span>Deck</h2>
-      <p>Il <span class="d1">deck 1</span> è a sinistra, il <span class="d2">deck 2</span> a destra. In ogni deck: titolo e BPM, tempo trascorso e rimanente, indicatore della battuta (4 tacche), overview del brano, piatto, pitch, comandi e pad.</p>
+      <h2><span class="n">04</span><span data-i="s4.t">Deck</span></h2>
+      <p data-i-html="s4.p">Il <span class="d1">deck 1</span> è a sinistra, il <span class="d2">deck 2</span> a destra. In ogni deck: titolo e BPM, tempo trascorso e rimanente, indicatore della battuta (4 tacche), overview del brano, piatto, pitch, comandi e pad.</p>
       <div class="tbl"><table>
-        <tr><th>Comando</th><th>Uso</th><th>Con SHIFT</th></tr>
-        <tr><td>PLAY</td><td class="wrap">Avvia e mette in pausa.</td><td class="wrap">—</td></tr>
-        <tr><td>CUE</td><td class="wrap">In play: torna al punto di cue e si ferma. Da fermo sul cue: suona finché tieni premuto. Da fermo altrove: imposta un nuovo cue.</td><td class="wrap">Torna all'inizio del brano.</td></tr>
-        <tr><td>SYNC</td><td class="wrap"><b>Blu</b> = tempo e battuta agganciati. Diventa <b>oro (TEMPO)</b> se sposti il brano a mano: il tempo resta agganciato, la fase la decidi tu. Ripremi per riagganciare la battuta.</td><td class="wrap">Spegne il sync.</td></tr>
-        <tr><td>SCRATCH</td><td class="wrap">Il jog fa scratch (acceso) oppure pitch bend (spento).</td><td class="wrap">Tenuto: <b>Censor</b>, suona al contrario e riprende da dove sarebbe arrivato.</td></tr>
-        <tr><td>SLIP</td><td class="wrap">Dopo scratch, hot cue e loop il brano riprende da dove sarebbe arrivato, in battuta.</td><td class="wrap">—</td></tr>
-        <tr><td>LOAD</td><td class="wrap">Carica il brano selezionato. Doppio LOAD dal controller = stesso brano su entrambi i deck (Instant Doubles).</td><td class="wrap">—</td></tr>
-        <tr><td>Pitch · − +</td><td class="wrap">Fader della velocità; − e + rallentano o accelerano finché tieni premuto. Tasto ±8 per cambiare range.</td><td class="wrap">Bend − cambia il range.</td></tr>
-        <tr><td>Piatto</td><td class="wrap">Toccato col mouse, col dito o col jog: scratch in modalità SCRATCH, spinta o freno altrimenti, ricerca da fermo.</td><td class="wrap">Ricerca veloce nel brano.</td></tr>
-        <tr><td>BPM</td><td class="wrap">Premilo a tempo 4 o più volte per correggere i BPM (tap).</td><td class="wrap">TAP con SHIFT: torna ai BPM analizzati.</td></tr>
-        <tr><td>VOCE / MUSICA / BASSI OFF</td><td class="wrap">Tolgono la voce (resta la base), la musica (resta la voce) o i bassi sotto 180 Hz.</td><td class="wrap">—</td></tr>
-        <tr><td>📯 HORN</td><td class="wrap">Sirena da DJ: tocco = 3 colpi, tenuto = suona finché tieni.</td><td class="wrap">—</td></tr>
+        <tr><th data-i="s4.h1">Comando</th><th data-i="s4.h2">Uso</th><th data-i="s4.h3">Con SHIFT</th></tr>
+        <tr><td>PLAY</td><td class="wrap" data-i="s4.r1">Avvia e mette in pausa.</td><td class="wrap">—</td></tr>
+        <tr><td>CUE</td><td class="wrap" data-i="s4.r2">In play: torna al punto di cue e si ferma. Da fermo sul cue: suona finché tieni premuto. Da fermo altrove: imposta un nuovo cue.</td><td class="wrap" data-i="s4.r2s">Torna all'inizio del brano.</td></tr>
+        <tr><td>SYNC</td><td class="wrap" data-i-html="s4.r3"><b>Blu</b> = tempo e battuta agganciati. Diventa <b>oro (TEMPO)</b> se sposti il brano a mano: il tempo resta agganciato, la fase la decidi tu. Ripremi per riagganciare la battuta.</td><td class="wrap" data-i="s4.r3s">Spegne il sync.</td></tr>
+        <tr><td>SCRATCH</td><td class="wrap" data-i="s4.r4">Il jog fa scratch (acceso) oppure pitch bend (spento).</td><td class="wrap" data-i-html="s4.r4s">Tenuto: <b>Censor</b>, suona al contrario e riprende da dove sarebbe arrivato.</td></tr>
+        <tr><td>SLIP</td><td class="wrap" data-i="s4.r5">Dopo scratch, hot cue e loop il brano riprende da dove sarebbe arrivato, in battuta.</td><td class="wrap">—</td></tr>
+        <tr><td>LOAD</td><td class="wrap" data-i="s4.r6">Carica il brano selezionato. Doppio LOAD dal controller = stesso brano su entrambi i deck (Instant Doubles).</td><td class="wrap">—</td></tr>
+        <tr><td>Pitch · − +</td><td class="wrap" data-i="s4.r7">Fader della velocità; − e + rallentano o accelerano finché tieni premuto. Tasto ±8 per cambiare range.</td><td class="wrap" data-i="s4.r7s">Bend − cambia il range.</td></tr>
+        <tr><td data-i="s4.r8a">Piatto</td><td class="wrap" data-i="s4.r8">Toccato col mouse, col dito o col jog: scratch in modalità SCRATCH, spinta o freno altrimenti, ricerca da fermo.</td><td class="wrap" data-i="s4.r8s">Ricerca veloce nel brano.</td></tr>
+        <tr><td>BPM</td><td class="wrap" data-i="s4.r9">Premilo a tempo 4 o più volte per correggere i BPM (tap).</td><td class="wrap" data-i="s4.r9s">TAP con SHIFT: torna ai BPM analizzati.</td></tr>
+        <tr><td data-i="s4.r10a">VOCE / MUSICA / BASSI OFF</td><td class="wrap" data-i="s4.r10">Tolgono la voce (resta la base), la musica (resta la voce) o i bassi sotto 180 Hz.</td><td class="wrap">—</td></tr>
+        <tr><td>📯 HORN</td><td class="wrap" data-i="s4.r11">Sirena da DJ: tocco = 3 colpi, tenuto = suona finché tieni.</td><td class="wrap">—</td></tr>
       </table></div>
-      <div class="note"><b>Fine brano.</b> Negli ultimi 20 secondi l'anello del piatto lampeggia rosso.</div>
+      <div class="note" data-i-html="s4.note"><b>Fine brano.</b> Negli ultimi 20 secondi l'anello del piatto lampeggia rosso.</div>
     </section>
 
-    <!-- 05 -->
     <section id="pad">
-      <h2><span class="n">05</span>Pad e loop</h2>
-      <p>Quattro pad in alto con modalità a scelta e quattro in basso fissi. Le modalità si cambiano con i tab sopra i pad o con i tasti modalità del controller.</p>
+      <h2><span class="n">05</span><span data-i="s5.t">Pad e loop</span></h2>
+      <p data-i="s5.p">Quattro pad in alto con modalità a scelta e quattro in basso fissi. Le modalità si cambiano con i tab sopra i pad o con i tasti modalità del controller.</p>
       <div class="tbl"><table>
-        <tr><th>Modalità</th><th>Pad in alto</th><th>Con SHIFT</th></tr>
-        <tr><td>CUE</td><td class="wrap">4 hot cue: pad spento = imposta, acceso = salta lì. Da fermo: suona finché tieni.</td><td class="wrap">Cancella l'hot cue.</td></tr>
-        <tr><td>AUTO LOOP</td><td class="wrap">Loop di 1, 2, 4, 8 battute.</td><td class="wrap">Roll di 1/16, ⅛, ¼, ½ battuta (finché tieni).</td></tr>
-        <tr><td>FADER CUTS</td><td class="wrap">Tagli ritmici da 1 a 4 click per battuta, finché tieni.</td><td class="wrap">—</td></tr>
-        <tr><td>SAMPLER</td><td class="wrap">Suona i 4 campioni.</td><td class="wrap">Carica il brano selezionato nello slot, o ferma il campione.</td></tr>
-        <tr><td>EXTRA <span class="tag new">pag. 2</span></td><td class="wrap">VOCE OFF · MUSICA OFF · BASSI OFF · 📯 HORN.</td><td class="wrap">Si apre con SHIFT + tasto modalità.</td></tr>
+        <tr><th data-i="s5.h1">Modalità</th><th data-i="s5.h2">Pad in alto</th><th data-i="s5.h3">Con SHIFT</th></tr>
+        <tr><td>CUE</td><td class="wrap" data-i="s5.r1">4 hot cue: pad spento = imposta, acceso = salta lì. Da fermo: suona finché tieni.</td><td class="wrap" data-i="s5.r1s">Cancella l'hot cue.</td></tr>
+        <tr><td>AUTO LOOP</td><td class="wrap" data-i="s5.r2">Loop di 1, 2, 4, 8 battute.</td><td class="wrap" data-i="s5.r2s">Roll di 1/16, ⅛, ¼, ½ battuta (finché tieni).</td></tr>
+        <tr><td>FADER CUTS</td><td class="wrap" data-i="s5.r3">Tagli ritmici da 1 a 4 click per battuta, finché tieni.</td><td class="wrap">—</td></tr>
+        <tr><td>SAMPLER</td><td class="wrap" data-i="s5.r4">Suona i 4 campioni.</td><td class="wrap" data-i="s5.r4s">Carica il brano selezionato nello slot, o ferma il campione.</td></tr>
+        <tr><td data-i-html="s5.r5a">EXTRA <span class="tag new">pag. 2</span></td><td class="wrap" data-i="s5.r5">VOCE OFF · MUSICA OFF · BASSI OFF · 📯 HORN.</td><td class="wrap" data-i="s5.r5s">Si apre con SHIFT + tasto modalità.</td></tr>
       </table></div>
       <div class="tbl"><table>
-        <tr><th>Fila bassa</th><th>Pagina 1</th><th>Pagina 2 (EXTRA)</th></tr>
-        <tr><td>1</td><td>STUTTER (riparte dal punto di play)</td><td>SYNC</td></tr>
-        <tr><td>2</td><td>⏮ brano precedente</td><td>SLIP</td></tr>
-        <tr><td>3</td><td>◀◀ ricerca indietro</td><td>CENSOR (tenuto)</td></tr>
-        <tr><td>4</td><td>▶▶ ricerca avanti</td><td>TAP</td></tr>
+        <tr><th data-i="s5.h4">Fila bassa</th><th data-i="s5.h5">Pagina 1</th><th data-i="s5.h6">Pagina 2 (EXTRA)</th></tr>
+        <tr><td>1</td><td data-i="s5.b1">STUTTER (riparte dal punto di play)</td><td>SYNC</td></tr>
+        <tr><td>2</td><td data-i="s5.b2">⏮ brano precedente</td><td>SLIP</td></tr>
+        <tr><td>3</td><td data-i="s5.b3">◀◀ ricerca indietro</td><td data-i="s5.b3s">CENSOR (tenuto)</td></tr>
+        <tr><td>4</td><td data-i="s5.b4">▶▶ ricerca avanti</td><td>TAP</td></tr>
       </table></div>
       <div class="tbl"><table>
-        <tr><th>Loop</th><th>Uso</th><th>Con SHIFT</th></tr>
-        <tr><td>LOOP</td><td>Accende e spegne il loop (lunghezza attuale).</td><td>Reloop: riattiva l'ultimo loop.</td></tr>
-        <tr><td>½</td><td>Dimezza il loop.</td><td>Imposta il Loop IN.</td></tr>
-        <tr><td>x2</td><td>Raddoppia il loop.</td><td>Imposta il Loop OUT.</td></tr>
+        <tr><th>Loop</th><th data-i="s5.h7">Uso</th><th data-i="s5.h8">Con SHIFT</th></tr>
+        <tr><td>LOOP</td><td data-i="s5.l1">Accende e spegne il loop (lunghezza attuale).</td><td data-i="s5.l1s">Reloop: riattiva l'ultimo loop.</td></tr>
+        <tr><td>½</td><td data-i="s5.l2">Dimezza il loop.</td><td data-i="s5.l2s">Imposta il Loop IN.</td></tr>
+        <tr><td>x2</td><td data-i="s5.l3">Raddoppia il loop.</td><td data-i="s5.l3s">Imposta il Loop OUT.</td></tr>
       </table></div>
     </section>
 
-    <!-- 06 -->
     <section id="mixer">
-      <h2><span class="n">06</span>Mixer, effetti e sampler</h2>
+      <h2><span class="n">06</span><span data-i="s6.t">Mixer, effetti e sampler</span></h2>
       <div class="grid2">
-        <div class="panel"><h3>Canale</h3><p>LEVEL/TRIM, HI/TREBLE, MID, LOW/BASS (fino a −26 dB = taglio), FILTER/COLOR, fader del volume con VU, tasto <b>CUE</b> per la cuffia.</p></div>
-        <div class="panel"><h3>Crossfader</h3><p>Curva a potenza costante. Doppio clic al centro, frecce <kbd>←</kbd> <kbd>→</kbd> da tastiera.</p></div>
-        <div class="panel"><h3>Effetti per deck</h3><p>FX 1 a sinistra (deck 1), FX 2 a destra (deck 2): HPF, LPF, Flanger, Echo, Reverb, Phaser, con BEATS (⅛…8), WET/DRY e ON. I tasti FX del controller agiscono sul deck con la leva accesa, o su entrambi.</p></div>
-        <div class="panel"><h3>Color FX</h3><p>Solo nelle skin Club e All-in-One: DUB ECHO, SWEEP, NOISE, FILTER e PARAMETER, sulla manopola COLOR di ogni canale. Ripremi il tasto acceso per tornare a FILTER.</p></div>
-        <div class="panel"><h3>Sampler</h3><p>4 slot con volume. Clic = suona; con SHIFT carica il brano selezionato o ferma il campione.</p></div>
-        <div class="panel"><h3>TAP</h3><p>Tap dei BPM sul deck usato per ultimo; con SHIFT torna ai BPM analizzati.</p></div>
+        <div class="panel"><h3 data-i="s6.p1t">Canale</h3><p data-i-html="s6.p1">LEVEL/TRIM, HI/TREBLE, MID, LOW/BASS (fino a −26 dB = taglio), FILTER/COLOR, fader del volume con VU, tasto <b>CUE</b> per la cuffia.</p></div>
+        <div class="panel"><h3 data-i="s6.p2t">Crossfader</h3><p data-i-html="s6.p2">Curva a potenza costante. Doppio clic al centro, frecce <kbd>←</kbd> <kbd>→</kbd> da tastiera.</p></div>
+        <div class="panel"><h3 data-i="s6.p3t">Effetti per deck</h3><p data-i="s6.p3">FX 1 a sinistra (deck 1), FX 2 a destra (deck 2): HPF, LPF, Flanger, Echo, Reverb, Phaser, con BEATS (⅛…8), WET/DRY e ON. I tasti FX del controller agiscono sul deck con la leva accesa, o su entrambi.</p></div>
+        <div class="panel"><h3>Color FX</h3><p data-i="s6.p4">Solo nelle skin Club e All-in-One: DUB ECHO, SWEEP, NOISE, FILTER e PARAMETER, sulla manopola COLOR di ogni canale. Ripremi il tasto acceso per tornare a FILTER.</p></div>
+        <div class="panel"><h3>Sampler</h3><p data-i="s6.p5">4 slot con volume. Clic = suona; con SHIFT carica il brano selezionato o ferma il campione.</p></div>
+        <div class="panel"><h3>TAP</h3><p data-i="s6.p6">Tap dei BPM sul deck usato per ultimo; con SHIFT torna ai BPM analizzati.</p></div>
       </div>
     </section>
 
-    <!-- 07 -->
     <section id="libreria">
-      <h2><span class="n">07</span>Libreria e registrazione</h2>
+      <h2><span class="n">07</span><span data-i="s7.t">Libreria e registrazione</span></h2>
       <div class="tbl"><table>
-        <tr><th>Tab</th><th>Contenuto</th></tr>
-        <tr><td>Files</td><td class="wrap">Tutti i brani aggiunti, con BPM e durata. I brani già suonati diventano grigi.</td></tr>
-        <tr><td>Browse</td><td class="wrap">Filtro per fasce di BPM (&lt;100, 100–120, 120–130, 130–150, 150+).</td></tr>
-        <tr><td>Prepare</td><td class="wrap">Coda dei prossimi brani (tasto <b>+</b> sulla riga). Un brano caricato esce dalla coda.</td></tr>
-        <tr><td>History</td><td class="wrap">Brani suonati in questa sessione, con orario e deck.</td></tr>
+        <tr><th>Tab</th><th data-i="s7.h">Contenuto</th></tr>
+        <tr><td>Files</td><td class="wrap" data-i="s7.r1">Tutti i brani aggiunti, con BPM e durata. I brani già suonati diventano grigi.</td></tr>
+        <tr><td>Browse</td><td class="wrap" data-i="s7.r2">Filtro per fasce di BPM (&lt;100, 100–120, 120–130, 130–150, 150+).</td></tr>
+        <tr><td>Prepare</td><td class="wrap" data-i-html="s7.r3">Coda dei prossimi brani (tasto <b>+</b> sulla riga). Un brano caricato esce dalla coda.</td></tr>
+        <tr><td>History</td><td class="wrap" data-i="s7.r4">Brani suonati in questa sessione, con orario e deck.</td></tr>
       </table></div>
       <ul class="clean">
-        <li><b>Caricare:</b> tasti <b>1</b> / <b>2</b> sulla riga, doppio clic, trascinamento sul deck, LOAD del deck o del controller.</li>
-        <li><b>Cercare:</b> campo di ricerca (titolo e artista), <kbd>Ctrl</kbd>+<kbd>F</kbd>.</li>
-        <li><b>Nomi dei file:</b> “Artista - Titolo.mp3” viene diviso in artista e titolo.</li>
-        <li><b>REC:</b> premi ● REC, suona, ripremi: il file <code>DropDeck-mix-data.wav</code> va nei Download.</li>
+        <li data-i-html="s7.l1"><b>Caricare:</b> tasti <b>1</b> / <b>2</b> sulla riga, doppio clic, trascinamento sul deck, LOAD del deck o del controller.</li>
+        <li data-i-html="s7.l2"><b>Cercare:</b> campo di ricerca (titolo e artista), <kbd>Ctrl</kbd>+<kbd>F</kbd>.</li>
+        <li data-i-html="s7.l3"><b>Nomi dei file:</b> “Artista - Titolo.mp3” viene diviso in artista e titolo.</li>
+        <li data-i-html="s7.l4"><b>REC:</b> premi ● REC, suona, ripremi: il file <code>DropDeck-mix-data.wav</code> va nei Download.</li>
       </ul>
-      <div class="note warn"><b>Da sapere.</b> Per ora la libreria non resta dopo il riavvio della pagina: i brani vanno riaggiunti. Mappa MIDI e impostazioni invece restano salvate.</div>
+      <div class="note warn" data-i-html="s7.note"><b>Da sapere.</b> Per ora la libreria non resta dopo il riavvio della pagina: i brani vanno riaggiunti. Mappa MIDI e impostazioni invece restano salvate.</div>
     </section>
 
-    <!-- 08 -->
     <section id="controller">
-      <h2><span class="n">08</span>Controller FX-2</h2>
-      <p>Il deck 1 usa il canale MIDI 0 (pad sul canale 4), il deck 2 il canale 1 (pad sul canale 5).</p>
+      <h2><span class="n">08</span><span data-i="s8.t">Controller FX-2</span></h2>
+      <p data-i="s8.p">Il deck 1 usa il canale MIDI 0 (pad sul canale 4), il deck 2 il canale 1 (pad sul canale 5).</p>
       <div class="grid2">
-        <div class="panel"><h3>Preset incorporato</h3><p>Si carica da solo quando colleghi il controller e non c'è una mappa salvata. Per ricaricarlo: 🎛 MIDI → <b>PRESET CONTROLLER</b>.</p></div>
-        <div class="panel"><h3>🎯 LEARN</h3><p>Premi LEARN, tocca un comando sullo schermo (diventa giallo), muovi lo stesso comando sul controller (diventa verde). Per il piatto: tocca il jog, poi giralo. <b>CANCELLA</b> scollega, <b>FINE</b> o <kbd>Esc</kbd> salva.</p></div>
-        <div class="panel"><h3>Configurazione guidata</h3><p>Lo schermo chiede un comando alla volta. Se trova già una mappa, completa solo quello che manca. Alla fine salva una copia nei Download.</p></div>
-        <div class="panel"><h3>Esporta / importa</h3><p>Salva la mappa in <code>dropdeck-controller-map.json</code> per usarla su un altro PC o browser.</p></div>
+        <div class="panel"><h3 data-i="s8.p1t">Preset incorporato</h3><p data-i-html="s8.p1">Si carica da solo quando colleghi il controller e non c'è una mappa salvata. Per ricaricarlo: 🎛 MIDI → <b>PRESET CONTROLLER</b>.</p></div>
+        <div class="panel"><h3>🎯 LEARN</h3><p data-i-html="s8.p2">Premi LEARN, tocca un comando sullo schermo (diventa giallo), muovi lo stesso comando sul controller (diventa verde). Per il piatto: tocca il jog, poi giralo. <b>CANCELLA</b> scollega, <b>FINE</b> o <kbd>Esc</kbd> salva.</p></div>
+        <div class="panel"><h3 data-i="s8.p3t">Configurazione guidata</h3><p data-i="s8.p3">Lo schermo chiede un comando alla volta. Se trova già una mappa, completa solo quello che manca. Alla fine salva una copia nei Download.</p></div>
+        <div class="panel"><h3 data-i="s8.p4t">Esporta / importa</h3><p data-i-html="s8.p4">Salva la mappa in <code>dropdeck-controller-map.json</code> per usarla su un altro PC o browser.</p></div>
       </div>
-      <p class="muted">Il <b>MONITOR</b> in fondo al pannello MIDI mostra ogni messaggio ricevuto (es. <code>n:0:1 127 → A.play</code>): serve a capire se il controller sta comunicando.</p>
+      <p class="muted" data-i-html="s8.monitor">Il <b>MONITOR</b> in fondo al pannello MIDI mostra ogni messaggio ricevuto (es. <code>n:0:1 127 → A.play</code>): serve a capire se il controller sta comunicando.</p>
     </section>
 
-    <!-- 09 -->
     <section id="audio">
-      <h2><span class="n">09</span>Casse e cuffia</h2>
+      <h2><span class="n">09</span><span data-i="s9.t">Casse e cuffia</span></h2>
       <div class="tbl"><table>
-        <tr><th>Situazione</th><th>Cosa succede</th></tr>
-        <tr><td>Scheda a 4 canali (controller)</td><td class="wrap">Master sulle uscite RCA (canali 1-2), cuffia sui canali 3-4. Si attiva da solo con una scheda a 4 canali, o scegliendo la scheda in 🎛 MIDI → <b>RILEVA SCHEDE AUDIO</b>.</td></tr>
-        <tr><td>CUE MIX</td><td class="wrap">La cuffia mescola i canali con CUE acceso e il master. Di base a metà, quindi senti sempre qualcosa.</td></tr>
-        <tr><td>Casse del PC / tablet</td><td class="wrap">Stereo: la cuffia sente il master.</td></tr>
-        <tr><td>🔊 TEST AUDIO</td><td class="wrap">Bip a 440 Hz sulle casse e 660 Hz in cuffia, con la diagnosi: master a zero, fader abbassati, crossfader dalla parte sbagliata, CUE MIX senza CUE acceso.</td></tr>
+        <tr><th data-i="s9.h1">Situazione</th><th data-i="s9.h2">Cosa succede</th></tr>
+        <tr><td data-i="s9.r1a">Scheda a 4 canali (controller)</td><td class="wrap" data-i-html="s9.r1">Master sulle uscite RCA (canali 1-2), cuffia sui canali 3-4. Si attiva da solo con una scheda a 4 canali, o scegliendo la scheda in 🎛 MIDI → <b>RILEVA SCHEDE AUDIO</b>.</td></tr>
+        <tr><td>CUE MIX</td><td class="wrap" data-i="s9.r2">La cuffia mescola i canali con CUE acceso e il master. Di base a metà, quindi senti sempre qualcosa.</td></tr>
+        <tr><td data-i="s9.r3a">Casse del PC / tablet</td><td class="wrap" data-i="s9.r3">Stereo: la cuffia sente il master.</td></tr>
+        <tr><td>🔊 TEST AUDIO</td><td class="wrap" data-i="s9.r4">Bip a 440 Hz sulle casse e 660 Hz in cuffia, con la diagnosi: master a zero, fader abbassati, crossfader dalla parte sbagliata, CUE MIX senza CUE acceso.</td></tr>
       </table></div>
     </section>
 
-    <!-- 10 -->
     <section id="gesti">
-      <h2><span class="n">10</span>Gesti delle mani</h2>
-      <p>Premi <b>✋ MANI</b> e consenti la webcam. L'anteprima della camera mostra le mani con lo scheletro colorato. Stai a circa un metro dalla camera, con buona luce. La zona tratteggiata dell'anteprima copre tutto lo schermo.</p>
+      <h2><span class="n">10</span><span data-i="s10.t">Gesti delle mani</span></h2>
+      <p data-i-html="s10.p">Premi <b>✋ MANI</b> e consenti la webcam. L'anteprima della camera mostra le mani con lo scheletro colorato. Stai a circa un metro dalla camera, con buona luce. La zona tratteggiata dell'anteprima copre tutto lo schermo.</p>
       <div class="tbl"><table>
-        <tr><th>Gesto</th><th>Effetto</th></tr>
-        <tr><td>Mano <span class="d1">sinistra (blu)</span></td><td class="wrap">Lavora per il <b>deck 1</b>.</td></tr>
-        <tr><td>Mano <span class="d2">destra (rossa)</span></td><td class="wrap">Lavora per il <b>deck 2</b>.</td></tr>
-        <tr><td>✋ Mano aperta</td><td class="wrap">Puntatore: anello vuoto sullo schermo, il controllo sotto si evidenzia.</td></tr>
-        <tr><td>✊ Pugno</td><td class="wrap">Tocco: preme i tasti; su manopole, fader, crossfader e piatto li afferra, e muovendo il pugno li trascini o fai lo scratch. Riapri la mano per lasciare.</td></tr>
-        <tr><td>🤏 Pizzico</td><td class="wrap">Pollice e indice uniti: tocco, in alternativa al pugno.</td></tr>
-        <tr><td>✊ su un brano</td><td class="wrap">Carica il brano sul deck di quella mano: blu → deck 1, rossa → deck 2. Accanto alla mano compare il titolo prima di chiudere.</td></tr>
-        <tr><td>✋ ferma 1 s</td><td class="wrap">Su un brano lo seleziona, su LOAD lo carica, sulle tab della libreria le apre. Un anello bianco mostra l'attesa.</td></tr>
+        <tr><th data-i="s10.h1">Gesto</th><th data-i="s10.h2">Effetto</th></tr>
+        <tr><td data-i-html="s10.r1a">Mano <span class="d1">sinistra (blu)</span></td><td class="wrap" data-i-html="s10.r1">Lavora per il <b>deck 1</b>.</td></tr>
+        <tr><td data-i-html="s10.r2a">Mano <span class="d2">destra (rossa)</span></td><td class="wrap" data-i-html="s10.r2">Lavora per il <b>deck 2</b>.</td></tr>
+        <tr><td data-i="s10.r3a">✋ Mano aperta</td><td class="wrap" data-i="s10.r3">Puntatore: anello vuoto sullo schermo, il controllo sotto si evidenzia.</td></tr>
+        <tr><td data-i="s10.r4a">✊ Pugno</td><td class="wrap" data-i="s10.r4">Tocco: preme i tasti; su manopole, fader, crossfader e piatto li afferra, e muovendo il pugno li trascini o fai lo scratch. Riapri la mano per lasciare.</td></tr>
+        <tr><td data-i="s10.r5a">🤏 Pizzico</td><td class="wrap" data-i="s10.r5">Pollice e indice uniti: tocco, in alternativa al pugno.</td></tr>
+        <tr><td data-i="s10.r6a">✊ su un brano</td><td class="wrap" data-i="s10.r6">Carica il brano sul deck di quella mano: blu → deck 1, rossa → deck 2. Accanto alla mano compare il titolo prima di chiudere.</td></tr>
+        <tr><td data-i="s10.r7a">✋ ferma 1 s</td><td class="wrap" data-i="s10.r7">Su un brano lo seleziona, su LOAD lo carica, sulle tab della libreria le apre. Un anello bianco mostra l'attesa.</td></tr>
       </table></div>
-      <div class="note"><b>Voce e mani non insieme.</b> Accendendo una funzione l'altra si spegne. In serata la combinazione consigliata è console + schermo.</div>
+      <div class="note" data-i-html="s10.note"><b>Voce e mani non insieme.</b> Accendendo una funzione l'altra si spegne. In serata la combinazione consigliata è console + schermo.</div>
     </section>
 
-    <!-- 11 -->
     <section id="voce">
-      <h2><span class="n">11</span>Comandi vocali <span class="tag demo">solo demo</span></h2>
-      <p>Premi <b>🎤 VOCE DEMO</b> e consenti il microfono. Ogni comando riconosciuto compare in basso sullo schermo. Con la musica alta il microfono sente le casse: la voce serve per presentazioni e prove, non per la serata.</p>
+      <h2><span class="n">11</span><span data-i="s11.t">Comandi vocali</span> <span class="tag demo" data-i="s11.demo">solo demo</span></h2>
+      <p data-i-html="s11.p">Premi <b>🎤 VOCE DEMO</b> e consenti il microfono. Ogni comando riconosciuto compare in basso sullo schermo. Con la musica alta il microfono sente le casse: la voce serve per presentazioni e prove, non per la serata.</p>
       <div class="tbl"><table>
-        <tr><th>Dici</th><th>Effetto</th></tr>
-        <tr><td>“play 1” · “play uno”</td><td class="wrap">Avvia il deck 1.</td></tr>
-        <tr><td>“play 2” · “play deck due”</td><td class="wrap">Avvia il deck 2.</td></tr>
-        <tr><td>“stop 1” · “pausa uno”</td><td class="wrap">Ferma il deck 1.</td></tr>
-        <tr><td>“stop 2” · “ferma secondo”</td><td class="wrap">Ferma il deck 2.</td></tr>
-        <tr><td>“play tutti” / “stop tutti”</td><td class="wrap">Entrambi i deck.</td></tr>
-        <tr><td>“play” / “stop”</td><td class="wrap">Il deck pronto / il deck che sta suonando.</td></tr>
-        <tr><td>“cue”, “sync”, “carica”, “sirena”</td><td class="wrap">Come i tasti; aggiungi “deck uno” o “deck due”.</td></tr>
+        <tr><th data-i="s11.h1">Dici</th><th data-i="s11.h2">Effetto</th></tr>
+        <tr><td>“play 1” · “play uno”</td><td class="wrap" data-i="s11.r1">Avvia il deck 1.</td></tr>
+        <tr><td>“play 2” · “play deck due”</td><td class="wrap" data-i="s11.r2">Avvia il deck 2.</td></tr>
+        <tr><td>“stop 1” · “pausa uno”</td><td class="wrap" data-i="s11.r3">Ferma il deck 1.</td></tr>
+        <tr><td>“stop 2” · “ferma secondo”</td><td class="wrap" data-i="s11.r4">Ferma il deck 2.</td></tr>
+        <tr><td>“play tutti” / “stop tutti”</td><td class="wrap" data-i="s11.r5">Entrambi i deck.</td></tr>
+        <tr><td>“play” / “stop”</td><td class="wrap" data-i="s11.r6">Il deck pronto / il deck che sta suonando.</td></tr>
+        <tr><td>“cue”, “sync”, “carica”, “sirena”</td><td class="wrap" data-i="s11.r7">Come i tasti; aggiungi “deck uno” o “deck due”.</td></tr>
       </table></div>
-      <p class="muted">Funziona solo in Chrome con internet: l'audio della voce viene elaborato dai server di Google.</p>
+      <p class="muted" data-i="s11.note">Funziona solo in Chrome con internet: l'audio della voce viene elaborato dai server di Google.</p>
     </section>
 
-    <!-- 12 -->
     <section id="tastiera">
-      <h2><span class="n">12</span>Tastiera (stile software DJ)</h2>
+      <h2><span class="n">12</span><span data-i="s12.t">Tastiera (stile software DJ)</span></h2>
       <div class="tbl"><table>
-        <tr><th>Funzione</th><th>Deck 1</th><th>Deck 2</th></tr>
-        <tr><td>Play / pausa</td><td><kbd>W</kbd></td><td><kbd>S</kbd></td></tr>
-        <tr><td>Cue (tenuto)</td><td><kbd>I</kbd></td><td><kbd>K</kbd></td></tr>
+        <tr><th data-i="s12.h1">Funzione</th><th>Deck 1</th><th>Deck 2</th></tr>
+        <tr><td data-i="s12.r1">Play / pausa</td><td><kbd>W</kbd></td><td><kbd>S</kbd></td></tr>
+        <tr><td data-i="s12.r2">Cue (tenuto)</td><td><kbd>I</kbd></td><td><kbd>K</kbd></td></tr>
         <tr><td>Censor</td><td><kbd>Q</kbd> <kbd>U</kbd></td><td><kbd>A</kbd> <kbd>J</kbd></td></tr>
         <tr><td>Bend − / +</td><td><kbd>T</kbd> / <kbd>Y</kbd></td><td><kbd>G</kbd> / <kbd>H</kbd></td></tr>
         <tr><td>Tempo + / −</td><td><kbd>R</kbd> / <kbd>E</kbd></td><td><kbd>F</kbd> / <kbd>D</kbd></td></tr>
-        <tr><td>Ricerca avanti / indietro</td><td><kbd>Alt</kbd>+<kbd>R</kbd> / <kbd>E</kbd></td><td><kbd>Alt</kbd>+<kbd>F</kbd> / <kbd>D</kbd></td></tr>
-        <tr><td>Hot cue (Shift = cancella)</td><td><kbd>1</kbd>–<kbd>4</kbd></td><td><kbd>6</kbd>–<kbd>9</kbd></td></tr>
+        <tr><td data-i="s12.r6">Ricerca avanti / indietro</td><td><kbd>Alt</kbd>+<kbd>R</kbd> / <kbd>E</kbd></td><td><kbd>Alt</kbd>+<kbd>F</kbd> / <kbd>D</kbd></td></tr>
+        <tr><td data-i="s12.r7">Hot cue (Shift = cancella)</td><td><kbd>1</kbd>–<kbd>4</kbd></td><td><kbd>6</kbd>–<kbd>9</kbd></td></tr>
         <tr><td>Auto loop 1·2·4·8</td><td><kbd>Alt</kbd>+<kbd>1</kbd>–<kbd>4</kbd></td><td><kbd>Alt</kbd>+<kbd>6</kbd>–<kbd>9</kbd></td></tr>
         <tr><td>Roll</td><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>1</kbd>–<kbd>4</kbd></td><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>6</kbd>–<kbd>9</kbd></td></tr>
-        <tr><td>Loop on/off (Alt = reloop)</td><td><kbd>[</kbd></td><td><kbd>'</kbd></td></tr>
+        <tr><td data-i="s12.r10">Loop on/off (Alt = reloop)</td><td><kbd>[</kbd></td><td><kbd>'</kbd></td></tr>
         <tr><td>Loop in / out</td><td><kbd>O</kbd> / <kbd>P</kbd></td><td><kbd>L</kbd> / <kbd>;</kbd></td></tr>
-        <tr><td>Carica il brano selezionato</td><td><kbd>Shift</kbd>+<kbd>←</kbd></td><td><kbd>Shift</kbd>+<kbd>→</kbd></td></tr>
+        <tr><td data-i="s12.r12">Carica il brano selezionato</td><td><kbd>Shift</kbd>+<kbd>←</kbd></td><td><kbd>Shift</kbd>+<kbd>→</kbd></td></tr>
       </table></div>
-      <p class="muted">Generali: <kbd>↑</kbd> <kbd>↓</kbd> libreria · <kbd>←</kbd> <kbd>→</kbd> crossfader · <kbd>Z</kbd> <kbd>X</kbd> <kbd>C</kbd> <kbd>V</kbd> sampler (Alt = stop, Ctrl+Alt = carica) · <kbd>Ctrl</kbd>+<kbd>P</kbd> aggiungi a Prepare · <kbd>Ctrl</kbd>+<kbd>F</kbd> cerca · <kbd>Esc</kbd> esce da LEARN. I tasti seguono la posizione della tastiera americana, come in software DJ. Su Windows <kbd>Alt</kbd>+<kbd>E</kbd> e <kbd>Alt</kbd>+<kbd>F</kbd> possono aprire il menu di Chrome.</p>
+      <p class="muted" data-i-html="s12.note">Generali: <kbd>↑</kbd> <kbd>↓</kbd> libreria · <kbd>←</kbd> <kbd>→</kbd> crossfader · <kbd>Z</kbd> <kbd>X</kbd> <kbd>C</kbd> <kbd>V</kbd> sampler (Alt = stop, Ctrl+Alt = carica) · <kbd>Ctrl</kbd>+<kbd>P</kbd> aggiungi a Prepare · <kbd>Ctrl</kbd>+<kbd>F</kbd> cerca · <kbd>Esc</kbd> esce da LEARN. I tasti seguono la posizione della tastiera americana, come in software DJ. Su Windows <kbd>Alt</kbd>+<kbd>E</kbd> e <kbd>Alt</kbd>+<kbd>F</kbd> possono aprire il menu di Chrome.</p>
     </section>
 
-    <!-- 13 -->
     <section id="impostazioni">
-      <h2><span class="n">13</span>Impostazioni e tablet</h2>
+      <h2><span class="n">13</span><span data-i="s13.t">Impostazioni e tablet</span></h2>
       <div class="tbl"><table>
-        <tr><th>Voce in ⚙</th><th>Effetto</th></tr>
-        <tr><td>Skin</td><td class="wrap"><b>DropDeck · Studio</b> (essenziale), <b>Club Mixer</b> (mixer metallo, Beat FX con display, Color FX), <b>All-in-One</b> (jog da lettore club con anello LED, pad illuminati).</td></tr>
-        <tr><td>Anteprima camera</td><td class="wrap">Piccola / media / grande; posizione in uno dei 4 angoli o nascosta.</td></tr>
-        <tr><td>Mano ferma = seleziona</td><td class="wrap">Attiva o spegne la selezione tenendo ferma la mano aperta.</td></tr>
-        <tr><td>Modalità tablet</td><td class="wrap">Tasti, pad, manopole e fader più grandi; si accende da sola sugli schermi touch.</td></tr>
-        <tr><td>Schermo sempre acceso</td><td class="wrap">Il tablet non va in standby durante il set.</td></tr>
-        <tr><td>Schermo intero · Installa app</td><td class="wrap">Pieno schermo; installazione come app quando la pagina è online in HTTPS.</td></tr>
+        <tr><th data-i="s13.h1">Voce in ⚙</th><th data-i="s13.h2">Effetto</th></tr>
+        <tr><td>Skin</td><td class="wrap" data-i-html="s13.r1"><b>DropDeck · Studio</b> (essenziale), <b>Club Mixer</b> (mixer metallo, Beat FX con display, Color FX), <b>All-in-One</b> (jog da lettore club con anello LED, pad illuminati).</td></tr>
+        <tr><td data-i="s13.r2a">Anteprima camera</td><td class="wrap" data-i="s13.r2">Piccola / media / grande; posizione in uno dei 4 angoli o nascosta.</td></tr>
+        <tr><td data-i="s13.r3a">Mano ferma = seleziona</td><td class="wrap" data-i="s13.r3">Attiva o spegne la selezione tenendo ferma la mano aperta.</td></tr>
+        <tr><td data-i="s13.r4a">Modalità tablet</td><td class="wrap" data-i="s13.r4">Tasti, pad, manopole e fader più grandi; si accende da sola sugli schermi touch.</td></tr>
+        <tr><td data-i="s13.r5a">Schermo sempre acceso</td><td class="wrap" data-i="s13.r5">Il tablet non va in standby durante il set.</td></tr>
+        <tr><td data-i="s13.r6a">Schermo intero · Installa app</td><td class="wrap" data-i="s13.r6">Pieno schermo; installazione come app quando la pagina è online in HTTPS.</td></tr>
       </table></div>
-      <div class="note"><b>Samsung Tab.</b> Collega il controller con un adattatore USB-C OTG; se il controller non si accende, usa un hub USB alimentato. Su Android la cuffia separata non è disponibile: la cuffia sente il master.</div>
+      <div class="note" data-i-html="s13.note"><b>Samsung Tab.</b> Collega il controller con un adattatore USB-C OTG; se il controller non si accende, usa un hub USB alimentato. Su Android la cuffia separata non è disponibile: la cuffia sente il master.</div>
     </section>
 
-    <!-- 14 -->
     <section id="problemi">
-      <h2><span class="n">14</span>Risoluzione problemi</h2>
+      <h2><span class="n">14</span><span data-i="s14.t">Risoluzione problemi</span></h2>
       <div class="tbl"><table>
-        <tr><th>Problema</th><th>Soluzione</th></tr>
-        <tr><td>Il controller non viene visto</td><td class="wrap">Chiudi gli altri programmi DJ, usa Chrome o Edge, cambia porta USB e ricarica la pagina. Nel MONITOR del pannello MIDI devono comparire i messaggi quando muovi i comandi.</td></tr>
-        <tr><td>Un comando fa la cosa sbagliata</td><td class="wrap">🎯 LEARN → tocca il comando → CANCELLA → rifallo.</td></tr>
-        <tr><td>La mappa sparisce</td><td class="wrap">Apri sempre la pagina in Chrome (non nell'anteprima di VS Code né in incognito). Tieni una copia con ESPORTA.</td></tr>
-        <tr><td>Non si sente niente</td><td class="wrap">🔊 TEST AUDIO e leggi la diagnosi: master, fader, crossfader, CUE MIX, volume di Windows.</td></tr>
-        <tr><td>Cuffia muta</td><td class="wrap">Gira CUE MIX verso destra (master) o accendi CUE sul canale; controlla CUE GAIN sul controller.</td></tr>
-        <tr><td>BPM sbagliato (metà o doppio)</td><td class="wrap">Premi il BPM del deck a tempo 4 volte; TAP con SHIFT torna al valore analizzato.</td></tr>
-        <tr><td>I due brani non vanno a tempo</td><td class="wrap">Se SYNC è oro (TEMPO), ripremilo per tornare blu. Se resta fuori, correggi i BPM con il tap.</td></tr>
-        <tr><td>Scratch troppo veloce o lento</td><td class="wrap">Fai l'ultimo passo della configurazione guidata (un giro completo del piatto).</td></tr>
-        <tr><td>Le mani non vengono riconosciute</td><td class="wrap">Più luce, mani intere nell'inquadratura, sfondo non troppo confuso. Controlla le scritte sotto le mani nell'anteprima.</td></tr>
+        <tr><th data-i="s14.h1">Problema</th><th data-i="s14.h2">Soluzione</th></tr>
+        <tr><td data-i="s14.r1a">Il controller non viene visto</td><td class="wrap" data-i="s14.r1">Chiudi gli altri programmi DJ, usa Chrome o Edge, cambia porta USB e ricarica la pagina. Nel MONITOR del pannello MIDI devono comparire i messaggi quando muovi i comandi.</td></tr>
+        <tr><td data-i="s14.r2a">Un comando fa la cosa sbagliata</td><td class="wrap" data-i="s14.r2">🎯 LEARN → tocca il comando → CANCELLA → rifallo.</td></tr>
+        <tr><td data-i="s14.r3a">La mappa sparisce</td><td class="wrap" data-i="s14.r3">Apri sempre la pagina in Chrome (non nell'anteprima di VS Code né in incognito). Tieni una copia con ESPORTA.</td></tr>
+        <tr><td data-i="s14.r4a">Non si sente niente</td><td class="wrap" data-i="s14.r4">🔊 TEST AUDIO e leggi la diagnosi: master, fader, crossfader, CUE MIX, volume di Windows.</td></tr>
+        <tr><td data-i="s14.r5a">Cuffia muta</td><td class="wrap" data-i="s14.r5">Gira CUE MIX verso destra (master) o accendi CUE sul canale; controlla CUE GAIN sul controller.</td></tr>
+        <tr><td data-i="s14.r6a">BPM sbagliato (metà o doppio)</td><td class="wrap" data-i="s14.r6">Premi il BPM del deck a tempo 4 volte; TAP con SHIFT torna al valore analizzato.</td></tr>
+        <tr><td data-i="s14.r7a">I due brani non vanno a tempo</td><td class="wrap" data-i="s14.r7">Se SYNC è oro (TEMPO), ripremilo per tornare blu. Se resta fuori, correggi i BPM con il tap.</td></tr>
+        <tr><td data-i="s14.r8a">Scratch troppo veloce o lento</td><td class="wrap" data-i="s14.r8">Fai l'ultimo passo della configurazione guidata (un giro completo del piatto).</td></tr>
+        <tr><td data-i="s14.r9a">Le mani non vengono riconosciute</td><td class="wrap" data-i="s14.r9">Più luce, mani intere nell'inquadratura, sfondo non troppo confuso. Controlla le scritte sotto le mani nell'anteprima.</td></tr>
       </table></div>
     </section>
 
-    <!-- 15 -->
     <section id="limiti">
-      <h2><span class="n">15</span>Limiti noti</h2>
+      <h2><span class="n">15</span><span data-i="s15.t">Limiti noti</span></h2>
       <ul class="clean">
-        <li><b>Keylock</b> (tempo senza cambiare tono): non disponibile in questa versione.</li>
-        <li><b>Voce off / musica off</b>: separazione approssimata (mid/side), non pulita come gli stems con intelligenza artificiale.</li>
-        <li><b>Libreria</b>: i brani vanno riaggiunti a ogni riavvio della pagina.</li>
-        <li><b>Comandi vocali</b>: solo dimostrativi, richiedono internet.</li>
-        <li><b>Preset controller</b>: Pitch, Filter, Level, Bend +, Browse (rotazione), Wet/Dry e leve FX vanno ancora collegati con LEARN.</li>
+        <li data-i-html="s15.l1"><b>Keylock</b> (tempo senza cambiare tono): non disponibile in questa versione.</li>
+        <li data-i-html="s15.l2"><b>Voce off / musica off</b>: separazione approssimata (mid/side), non pulita come gli stems con intelligenza artificiale.</li>
+        <li data-i-html="s15.l3"><b>Libreria</b>: i brani vanno riaggiunti a ogni riavvio della pagina.</li>
+        <li data-i-html="s15.l4"><b>Comandi vocali</b>: solo dimostrativi, richiedono internet.</li>
+        <li data-i-html="s15.l5"><b>Preset controller</b>: Pitch, Filter, Level, Bend +, Browse (rotazione), Wet/Dry e leve FX vanno ancora collegati con LEARN.</li>
       </ul>
     </section>
   </main>
 
   <footer>
-    <span>DropDeck (di DJ Fly) · scheda tecnica v1.0 · ottobre 2026</span>
-    <span>Tutti i marchi citati da terzi appartengono ai rispettivi proprietari.</span>
+    <span data-i="foot.1">DropDeck (di DJ Fly) · scheda tecnica v1.0 · ottobre 2026</span>
+    <span data-i="foot.2">Tutti i marchi citati da terzi appartengono ai rispettivi proprietari.</span>
   </footer>
 </div>
+
+<script>
+const EN = {
+'hdr.eye':'Technical sheet and user manual',
+'hdr.lede':'Dual-deck DJ console that runs in the browser, designed for the FX-2 controller. Works with the controller, touchscreen, keyboard, hand gestures in front of the webcam and, in demo mode, voice.',
+'hdr.vLbl':'Version','hdr.vVal':'1.0 · October 2026','hdr.fLbl':'File','hdr.bLbl':'Browser','hdr.cLbl':'Controller','hdr.cVal':'FX-2 controller',
+'toc.t':'Index','toc.1':'Specifications','toc.2':'Quick start','toc.3':'The screen','toc.4':'Decks','toc.5':'Pads and loops','toc.6':'Mixer, FX, sampler','toc.7':'Library and REC','toc.8':'Controller','toc.9':'Speakers and headphones','toc.10':'Hand gestures','toc.11':'Voice commands','toc.12':'Keyboard','toc.13':'Settings and tablet','toc.14':'Troubleshooting','toc.15':'Known limits',
+'s1.t':'Specifications','s1.h1':'Item','s1.h2':'Value',
+'s1.r1a':'Platform','s1.r1b':'Single web page, no install. Windows, macOS, Android (Samsung Tab). Installable as an app when hosted on HTTPS.',
+'s1.r2a':'Browser','s1.r2b':'Up-to-date Google Chrome or Microsoft Edge (Web MIDI + Web Audio required).',
+'s1.r3a':'Decks','s1.r3b':'2 decks, BPM analyzed to the hundredth, beat grid, frequency-colored waveform (red lows, green mids, blue highs).',
+'s1.r4a':'Sync','s1.r4b':'Tempo + beat lock with continuous correction (max ±0.6% speed, inaudible); half/double time (70↔140).',
+'s1.r5a':'Pitch','s1.r5b':'Range ±8%, ±16%, ±50%.',
+'s1.r6a':'Audio formats','s1.r6b':'MP3, WAV, M4A/AAC, FLAC, OGG, OPUS; AIFF where the browser supports it.',
+'s1.r7a':'Audio output','s1.r7b':'Stereo, or 4 channels with a DJ card (speakers 1-2, cue 3-4) and software CUE MIX.',
+'s1.r8a':'Recording','s1.r8b':'Mix in 16-bit stereo WAV, about 600 MB per hour.',
+'s1.r9a':'Controller','s1.r9b':'FX-2 controller with built-in preset; any MIDI controller via LEARN.',
+'s1.r10a':'Gestures','s1.r10b':'Webcam + on-device hand recognition (up to 2 hands).',
+'s1.r11a':'Voice <span class="tag demo">demo</span>','s1.r11b':'Chrome voice recognition in Italian/English, about 1 s latency, internet required.',
+'s2.t':'Quick start',
+'s2.i1':'<b>Close other DJ software.</b> On Windows the controller can only be used by one program at a time.',
+'s2.i2':'Connect the controller via USB, then open <code>dj-live.html</code> in <b>Chrome</b> by double-clicking. Avoid the VS Code preview and incognito windows: settings aren\'t saved there.',
+'s2.i3':'Press <kbd>🎛 MIDI</kbd> and allow MIDI access. With an empty map the controller preset loads on its own; otherwise press <kbd>CONTROLLER PRESET</kbd>.',
+'s2.i4':'In the same panel press <kbd>🔊 AUDIO TEST</kbd>: you\'ll hear a beep on the speakers and one in the headphones.',
+'s2.i5':'Press <kbd>+ ADD TRACKS</kbd> (or drag files into the library). BPM analysis starts automatically.',
+'s2.i6':'Select a track and press <b>LOAD</b> on the deck, then <b>PLAY</b>. Load the second track on the other deck and press <b>SYNC</b>.',
+'s3.t':'The screen','s3.p':'Top to bottom: command bar, waveforms of the two decks, deck 1 · mixer · deck 2, effects and sampler, library.',
+'s3.h1':'Top button','s3.h2':'Function',
+'s3.r1':'Start and stop mix recording; when done it downloads the WAV.',
+'s3.r2':'Brings tracks to a similar average volume (−9 to +6 dB correction).',
+'s3.r3':'Settings: skin, tablet, hands, voice.',
+'s3.r4':'Map the controller controls by touching them on screen.',
+'s3.r5':'Controller status, preset, guided setup, audio output, AUDIO TEST, monitor.',
+'s3.r6a':'🎤 VOICE DEMO','s3.r6':'Demo voice commands.',
+'s3.r7a':'✋ HANDS','s3.r7':'Gesture control via webcam.',
+'s3.r8a':'FX · LIBRARY','s3.r8':'Show or hide the effects section and the library.',
+'s3.r9':'Cue, hot cue and loop snapped to the beat.',
+'s3.r10a':'Cue Mix · Master','s3.r10':'Headphone mix (left = only CUE, right = only master) and master volume.',
+'s4.t':'Decks','s4.p':'<span class="d1">Deck 1</span> is on the left, <span class="d2">deck 2</span> on the right. Each deck has: title and BPM, elapsed and remaining time, beat indicator (4 ticks), track overview, platter, pitch, controls and pads.',
+'s4.h1':'Control','s4.h2':'Use','s4.h3':'With SHIFT',
+'s4.r1':'Play and pause.',
+'s4.r2':'While playing: jumps to cue and stops. Stopped at the cue: plays while held. Stopped elsewhere: sets a new cue.','s4.r2s':'Back to the start of the track.',
+'s4.r3':'<b>Blue</b> = tempo and beat locked. Turns <b>gold (TEMPO)</b> if you nudge the track by hand: tempo stays locked, you choose the phase. Press again to re-lock the beat.','s4.r3s':'Turn sync off.',
+'s4.r4':'Jog does scratch (on) or pitch bend (off).','s4.r4s':'Held: <b>Censor</b>, plays in reverse and resumes where it would have been.',
+'s4.r5':'After scratch, hot cue and loop the track resumes where it would have been, in beat.',
+'s4.r6':'Load the selected track. Double LOAD from the controller = same track on both decks (Instant Doubles).',
+'s4.r7':'Speed fader; − and + slow down or speed up while held. ±8 button to change range.','s4.r7s':'Bend − changes the range.',
+'s4.r8a':'Platter','s4.r8':'Touched with mouse, finger or jog: scratch in SCRATCH mode, push/brake otherwise, seek when stopped.','s4.r8s':'Fast search within the track.',
+'s4.r9':'Tap it on beat 4+ times to correct BPM (tap).','s4.r9s':'TAP with SHIFT: back to analyzed BPM.',
+'s4.r10a':'VOICE / MUSIC / BASS OFF','s4.r10':'Remove vocals (keeps instrumental), music (keeps vocals) or bass below 180 Hz.',
+'s4.r11':'DJ horn: tap = 3 blasts, hold = plays while held.',
+'s4.note':'<b>End of track.</b> During the last 20 seconds the platter ring flashes red.',
+'s5.t':'Pads and loops','s5.p':'Four pads on top with selectable modes, four fixed on the bottom. Modes change via tabs above the pads or the mode buttons on the controller.',
+'s5.h1':'Mode','s5.h2':'Top pads','s5.h3':'With SHIFT',
+'s5.r1':'4 hot cues: pad off = set, on = jump there. Stopped: plays while held.','s5.r1s':'Delete the hot cue.',
+'s5.r2':'Loops of 1, 2, 4, 8 beats.','s5.r2s':'Roll of 1/16, ⅛, ¼, ½ beat (while held).',
+'s5.r3':'Rhythmic cuts from 1 to 4 clicks per beat, while held.',
+'s5.r4':'Trigger the 4 samples.','s5.r4s':'Load the selected track into the slot, or stop the sample.',
+'s5.r5a':'EXTRA <span class="tag new">pg. 2</span>','s5.r5':'VOICE OFF · MUSIC OFF · BASS OFF · 📯 HORN.','s5.r5s':'Opens with SHIFT + mode button.',
+'s5.h4':'Bottom row','s5.h5':'Page 1','s5.h6':'Page 2 (EXTRA)',
+'s5.b1':'STUTTER (restarts from play point)','s5.b2':'⏮ previous track','s5.b3':'◀◀ seek back','s5.b3s':'CENSOR (held)','s5.b4':'▶▶ seek forward',
+'s5.h7':'Use','s5.h8':'With SHIFT',
+'s5.l1':'Turn the loop on/off (current length).','s5.l1s':'Reloop: reactivate the last loop.',
+'s5.l2':'Halve the loop.','s5.l2s':'Set Loop IN.',
+'s5.l3':'Double the loop.','s5.l3s':'Set Loop OUT.',
+'s6.t':'Mixer, effects and sampler',
+'s6.p1t':'Channel','s6.p1':'LEVEL/TRIM, HI/TREBLE, MID, LOW/BASS (down to −26 dB = kill), FILTER/COLOR, volume fader with VU, <b>CUE</b> button for headphones.',
+'s6.p2t':'Crossfader','s6.p2':'Constant-power curve. Double-click center, <kbd>←</kbd> <kbd>→</kbd> arrows on keyboard.',
+'s6.p3t':'Per-deck effects','s6.p3':'FX 1 left (deck 1), FX 2 right (deck 2): HPF, LPF, Flanger, Echo, Reverb, Phaser, with BEATS (⅛…8), WET/DRY and ON. Controller FX buttons act on the deck whose lever is on, or on both.',
+'s6.p4':'Only in Club and All-in-One skins: DUB ECHO, SWEEP, NOISE, FILTER and PARAMETER, on each channel\'s COLOR knob. Press the lit button again to return to FILTER.',
+'s6.p5':'4 slots with volume. Click = play; with SHIFT loads the selected track or stops the sample.',
+'s6.p6':'Tap BPM on the last-used deck; with SHIFT returns to analyzed BPM.',
+'s7.t':'Library and recording','s7.h':'Content',
+'s7.r1':'All added tracks, with BPM and duration. Already-played tracks turn gray.',
+'s7.r2':'Filter by BPM ranges (<100, 100–120, 120–130, 130–150, 150+).',
+'s7.r3':'Queue of upcoming tracks (<b>+</b> button on the row). A loaded track leaves the queue.',
+'s7.r4':'Tracks played in this session, with time and deck.',
+'s7.l1':'<b>Loading:</b> <b>1</b> / <b>2</b> buttons on the row, double click, drag onto deck, deck or controller LOAD.',
+'s7.l2':'<b>Search:</b> search field (title and artist), <kbd>Ctrl</kbd>+<kbd>F</kbd>.',
+'s7.l3':'<b>File names:</b> "Artist - Title.mp3" is split into artist and title.',
+'s7.l4':'<b>REC:</b> press ● REC, play, press again: the file <code>DropDeck-mix-data.wav</code> goes to Downloads.',
+'s7.note':'<b>Good to know.</b> The library doesn\'t persist across reloads: tracks must be re-added. MIDI map and settings do persist.',
+'s8.t':'FX-2 controller','s8.p':'Deck 1 uses MIDI channel 0 (pads on channel 4), deck 2 channel 1 (pads on channel 5).',
+'s8.p1t':'Built-in preset','s8.p1':'Loads automatically when you plug in the controller and no map is saved. To reload it: 🎛 MIDI → <b>CONTROLLER PRESET</b>.',
+'s8.p2':'Press LEARN, touch a control on screen (turns yellow), move the same control on the controller (turns green). For the platter: touch the jog, then turn it. <b>DELETE</b> unmaps, <b>DONE</b> or <kbd>Esc</kbd> saves.',
+'s8.p3t':'Guided setup','s8.p3':'The screen asks for one control at a time. If it finds an existing map, it only completes what\'s missing. At the end it saves a copy to Downloads.',
+'s8.p4t':'Export / import','s8.p4':'Save the map in <code>dropdeck-controller-map.json</code> to use it on another PC or browser.',
+'s8.monitor':'The <b>MONITOR</b> at the bottom of the MIDI panel shows every message received (e.g. <code>n:0:1 127 → A.play</code>): useful to check if the controller is sending.',
+'s9.t':'Speakers and headphones','s9.h1':'Situation','s9.h2':'What happens',
+'s9.r1a':'4-channel card (controller)','s9.r1':'Master on RCA outputs (channels 1-2), headphones on channels 3-4. Activates on its own with a 4-channel card, or by picking the card in 🎛 MIDI → <b>DETECT AUDIO CARDS</b>.',
+'s9.r2':'Headphones mix channels with CUE on and the master. Halfway by default, so you always hear something.',
+'s9.r3a':'PC / tablet speakers','s9.r3':'Stereo: headphones hear the master.',
+'s9.r4':'Beep at 440 Hz on speakers and 660 Hz in headphones, with diagnosis: master at zero, faders down, crossfader on wrong side, CUE MIX with no CUE on.',
+'s10.t':'Hand gestures','s10.p':'Press <b>✋ HANDS</b> and allow the webcam. The camera preview shows hands with a colored skeleton. Stand about a meter from the camera, with good light. The dashed zone of the preview covers the whole screen.',
+'s10.h1':'Gesture','s10.h2':'Effect',
+'s10.r1a':'<span class="d1">Left (blue)</span> hand','s10.r1':'Works for <b>deck 1</b>.',
+'s10.r2a':'<span class="d2">Right (red)</span> hand','s10.r2':'Works for <b>deck 2</b>.',
+'s10.r3a':'✋ Open hand','s10.r3':'Pointer: empty ring on screen, the control below is highlighted.',
+'s10.r4a':'✊ Fist','s10.r4':'Tap: presses buttons; on knobs, faders, crossfader and platter it grabs them, and moving the fist drags or scratches. Open the hand to release.',
+'s10.r5a':'🤏 Pinch','s10.r5':'Thumb and index together: tap, alternative to fist.',
+'s10.r6a':'✊ on a track','s10.r6':'Loads the track on that hand\'s deck: blue → deck 1, red → deck 2. The title shows next to the hand before closing.',
+'s10.r7a':'✋ hold 1 s','s10.r7':'On a track selects it, on LOAD loads it, on library tabs opens them. A white ring shows the wait.',
+'s10.note':'<b>Voice and hands aren\'t simultaneous.</b> Turning one on turns the other off. For live sets, console + screen is recommended.',
+'s11.t':'Voice commands','s11.demo':'demo only','s11.p':'Press <b>🎤 VOICE DEMO</b> and allow the microphone. Each recognized command appears at the bottom of the screen. With loud music the mic picks up the speakers: voice is for demos and rehearsal, not live sets.',
+'s11.h1':'Say','s11.h2':'Effect',
+'s11.r1':'Start deck 1.','s11.r2':'Start deck 2.','s11.r3':'Stop deck 1.','s11.r4':'Stop deck 2.','s11.r5':'Both decks.','s11.r6':'The ready deck / the playing deck.','s11.r7':'Like the buttons; add "deck one" or "deck two".',
+'s11.note':'Only in Chrome with internet: voice audio is processed by Google servers.',
+'s12.t':'Keyboard (DJ-software style)','s12.h1':'Function',
+'s12.r1':'Play / pause','s12.r2':'Cue (held)','s12.r6':'Seek forward / back','s12.r7':'Hot cue (Shift = clear)','s12.r10':'Loop on/off (Alt = reloop)','s12.r12':'Load selected track',
+'s12.note':'General: <kbd>↑</kbd> <kbd>↓</kbd> library · <kbd>←</kbd> <kbd>→</kbd> crossfader · <kbd>Z</kbd> <kbd>X</kbd> <kbd>C</kbd> <kbd>V</kbd> sampler (Alt = stop, Ctrl+Alt = load) · <kbd>Ctrl</kbd>+<kbd>P</kbd> add to Prepare · <kbd>Ctrl</kbd>+<kbd>F</kbd> search · <kbd>Esc</kbd> exits LEARN. Keys follow US keyboard position, as in DJ software. On Windows <kbd>Alt</kbd>+<kbd>E</kbd> and <kbd>Alt</kbd>+<kbd>F</kbd> may open the Chrome menu.',
+'s13.t':'Settings and tablet','s13.h1':'Setting in ⚙','s13.h2':'Effect',
+'s13.r1':'<b>DropDeck · Studio</b> (essential), <b>Club Mixer</b> (metal mixer, Beat FX with display, Color FX), <b>All-in-One</b> (club-player jog with LED ring, lit pads).',
+'s13.r2a':'Camera preview','s13.r2':'Small / medium / large; position in one of 4 corners or hidden.',
+'s13.r3a':'Still hand = select','s13.r3':'Enable or disable selection by holding the open hand still.',
+'s13.r4a':'Tablet mode','s13.r4':'Bigger buttons, pads, knobs and faders; auto-on for touchscreens.',
+'s13.r5a':'Screen always on','s13.r5':'The tablet won\'t sleep during the set.',
+'s13.r6a':'Fullscreen · Install app','s13.r6':'Fullscreen; install as app when the page is online via HTTPS.',
+'s13.note':'<b>Samsung Tab.</b> Connect the controller with a USB-C OTG adapter; if the controller won\'t power on, use a powered USB hub. On Android the separate cue isn\'t available: headphones hear the master.',
+'s14.t':'Troubleshooting','s14.h1':'Problem','s14.h2':'Solution',
+'s14.r1a':'Controller not detected','s14.r1':'Close other DJ software, use Chrome or Edge, change USB port and reload the page. In the MIDI panel MONITOR messages must appear when you move controls.',
+'s14.r2a':'A control does the wrong thing','s14.r2':'🎯 LEARN → touch the control → DELETE → redo it.',
+'s14.r3a':'Map disappears','s14.r3':'Always open the page in Chrome (not VS Code preview or incognito). Keep a copy via EXPORT.',
+'s14.r4a':'No sound','s14.r4':'🔊 AUDIO TEST and read the diagnosis: master, faders, crossfader, CUE MIX, Windows volume.',
+'s14.r5a':'Headphones silent','s14.r5':'Turn CUE MIX right (master) or enable CUE on the channel; check CUE GAIN on the controller.',
+'s14.r6a':'Wrong BPM (half or double)','s14.r6':'Tap the deck\'s BPM 4 times on beat; TAP with SHIFT returns to the analyzed value.',
+'s14.r7a':'Two tracks don\'t match tempo','s14.r7':'If SYNC is gold (TEMPO), press again to return to blue. If still off, correct BPM with tap.',
+'s14.r8a':'Scratch too fast or slow','s14.r8':'Do the last step of guided setup (one full platter rotation).',
+'s14.r9a':'Hands not recognized','s14.r9':'More light, whole hands in frame, less cluttered background. Check the labels under the hands in the preview.',
+'s15.t':'Known limits',
+'s15.l1':'<b>Keylock</b> (tempo without changing key): not available in this version.',
+'s15.l2':'<b>Voice off / music off</b>: approximate separation (mid/side), not as clean as AI stems.',
+'s15.l3':'<b>Library</b>: tracks must be re-added on every page reload.',
+'s15.l4':'<b>Voice commands</b>: demo only, internet required.',
+'s15.l5':'<b>Controller preset</b>: Pitch, Filter, Level, Bend +, Browse (rotation), Wet/Dry and FX levers still need LEARN mapping.',
+'foot.1':'DropDeck (by DJ Fly) · tech sheet v1.0 · October 2026',
+'foot.2':'All third-party trademarks mentioned belong to their respective owners.'
+};
+const IT = {};
+document.querySelectorAll('[data-i]').forEach(el => IT[el.dataset.i] = el.textContent);
+document.querySelectorAll('[data-i-html]').forEach(el => IT[el.dataset.iHtml] = el.innerHTML);
+function setLang(l){
+  const dict = l === 'en' ? EN : IT;
+  document.documentElement.lang = l;
+  document.querySelectorAll('[data-i]').forEach(el => { const v = dict[el.dataset.i]; if (v !== undefined) el.textContent = v; });
+  document.querySelectorAll('[data-i-html]').forEach(el => { const v = dict[el.dataset.iHtml]; if (v !== undefined) el.innerHTML = v; });
+  document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.lang === l));
+  try { localStorage.setItem('flydj.lang', l); } catch(e){}
+}
+document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+let saved = null; try { saved = localStorage.getItem('flydj.lang'); } catch(e){}
+const initial = saved || ((navigator.language||'it').toLowerCase().startsWith('en') ? 'en' : 'it');
+setLang(initial);
+</script>
