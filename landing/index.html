@@ -126,6 +126,13 @@ li.done .dot{border-color:var(--ok);color:var(--ok)} li.run .dot{border-color:va
 
 /* contatti */
 .contact{background:linear-gradient(135deg,rgba(79,155,255,.12),rgba(255,122,47,.12));border:1px solid var(--line);border-radius:16px;padding:clamp(24px,5vw,48px);display:grid;gap:16px}
+.reqform{display:grid;gap:12px;margin-top:8px}
+.field{display:grid;gap:5px}
+.field span{font-weight:700;font-size:13px;color:var(--muted)}
+.reqform input,.reqform select,.reqform textarea{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:11px 13px;color:var(--fg);font:15px/1.5 var(--sans);width:100%}
+.reqform input:focus,.reqform select:focus,.reqform textarea:focus{outline:none;border-color:var(--d1);box-shadow:0 0 0 3px rgba(79,155,255,.2)}
+.reqform textarea{resize:vertical;min-height:90px}
+.formnote{font-size:12px;color:var(--muted);margin:4px 0 0}
 .videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:20px}
 .vid{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
 .vid video{width:100%;aspect-ratio:9/16;object-fit:cover;background:#000;display:block}
@@ -379,9 +386,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       <p class="kicker" style="margin:18px 0 6px" data-i="fw.share">Condividi</p>
       <div class="share-btns">
         <a class="btn" target="_blank" rel="noopener" href="https://x.com/intent/tweet?text=DropDeck%20%E2%80%94%20console%20DJ%20a%20due%20deck%20nel%20browser%2C%20open%20source&url=https%3A%2F%2Fiacreatorcar.github.io%2Fdj-live%2F">𝕏 su X</a>
-        <a class="btn" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fiacreatorcar.github.io%2Fdj-live%2F">in LinkedIn</a>
         <a class="btn" target="_blank" rel="noopener" href="https://t.me/share/url?url=https%3A%2F%2Fiacreatorcar.github.io%2Fdj-live%2F&text=DropDeck%20%E2%80%94%20console%20DJ%20a%20due%20deck%20nel%20browser">✈ Telegram</a>
-        <a class="btn" target="_blank" rel="noopener" href="https://api.whatsapp.com/send?text=DropDeck%20%E2%80%94%20console%20DJ%20a%20due%20deck%20nel%20browser%3A%20https%3A%2F%2Fiacreatorcar.github.io%2Fdj-live%2F">🟢 WhatsApp</a>
       </div>
     </div>
   </div>
@@ -391,11 +396,32 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   <div class="wrap">
     <div class="contact">
       <p class="kicker" style="margin:0">Early access</p>
-      <h2 style="margin:0" data-i="ac.title">Vuoi provarla per primo?</h2>
-      <p class="lead" data-i="ac.lead">Stiamo cercando DJ, organizzatori di eventi e scuole per le prime prove. Scrivici chi sei e come useresti la console.</p>
-      <div class="cta" style="margin-top:8px">
-        <a class="btn primary" id="mail" href="mailto:info@cdalise.com?subject=DropDeck%20-%20Early%20access">✉ info@cdalise.com</a>
-      </div>
+      <h2 style="margin:0" data-i="ac.title">Richiedi accesso, licenza o supporto</h2>
+      <p class="lead" data-i="ac.lead">Compila il modulo: seleziona il tipo di richiesta e in un clic apri il tuo client di posta già precompilato.</p>
+      <form id="reqForm" class="reqform" novalidate>
+        <label class="field">
+          <span data-i="rq.type">Tipo di richiesta</span>
+          <select id="rqType" required>
+            <option value="early" data-i="rq.o1">Early access alla console</option>
+            <option value="license" data-i="rq.o2">Licenza d'uso</option>
+            <option value="support" data-i="rq.o3">Assistenza tecnica</option>
+            <option value="feature" data-i="rq.o4">Suggerimento o nuova funzione</option>
+            <option value="other" data-i="rq.o5">Altro</option>
+          </select>
+        </label>
+        <label class="field">
+          <span data-i="rq.name">Nome</span>
+          <input type="text" id="rqName" required autocomplete="name">
+        </label>
+        <label class="field">
+          <span data-i="rq.msg">Messaggio</span>
+          <textarea id="rqMsg" rows="4" required></textarea>
+        </label>
+        <div class="cta" style="margin-top:4px">
+          <button type="submit" class="btn primary" data-i="rq.send">✉ Invia richiesta</button>
+        </div>
+        <p class="formnote" data-i="rq.note">Il pulsante apre il tuo client di posta con oggetto e messaggio già compilati. Nessun dato viene inviato ai nostri server.</p>
+      </form>
     </div>
   </div>
 </section>
@@ -468,7 +494,10 @@ const EN={
  'r3.t':'Backend: accounts, licences, sync','r3.p':'One backend for web, desktop and phone: login, licences and sync of presets, tracks, playlists and settings.',
  'r4.t':'Desktop app with licence','r4.p':'Signed .exe, installer, automatic updates, licence check and trial mode.',
  'r5.t':'Phone','r5.p':'Remote control and set preparation (playlists, cues, settings) synced with the console.',
- 'ac.title':'Want to try it first?','ac.lead':'We are looking for DJs, event organisers and schools for the first trials. Tell us who you are and how you would use the console.',
+ 'ac.title':'Request access, licence or support','ac.lead':'Fill in the form: pick the request type and open your mail client already filled in with one click.',
+ 'rq.type':'Request type','rq.o1':'Early access to the console','rq.o2':'Usage licence','rq.o3':'Technical support','rq.o4':'Feature suggestion','rq.o5':'Other',
+ 'rq.name':'Name','rq.msg':'Message','rq.send':'✉ Send request',
+ 'rq.note':'The button opens your mail client with subject and body already filled in. No data is sent to our servers.',
  'ft.note':'Project in development. Features and timing may change.'
 };
 const IT={};
@@ -480,12 +509,23 @@ function setLang(l){
   document.querySelectorAll('[data-i]').forEach(e=>{const v=T[e.dataset.i];if(v)e.textContent=v});
   document.querySelectorAll('[data-i-alt]').forEach(e=>{const v=T[e.dataset.iAlt];if(v)e.alt=v});
   document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
-  document.getElementById('mail').href='mailto:info@cdalise.com?subject='+encodeURIComponent('DropDeck - Early access'+(l==='en'?' (EN)':''));
+  document.documentElement.lang=l;
   try{localStorage.setItem('flydj.lang',l)}catch(e){}
 }
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
 let saved=null;try{saved=localStorage.getItem('flydj.lang')}catch(e){}
 setLang(saved||((navigator.language||'it').toLowerCase().startsWith('it')?'it':'en'));
+
+/* Form richieste: apre il client email con oggetto e corpo precompilati, senza invio ai nostri server */
+document.getElementById('reqForm').addEventListener('submit',function(ev){
+  ev.preventDefault();
+  const type=document.getElementById('rqType'),name=document.getElementById('rqName').value.trim(),msg=document.getElementById('rqMsg').value.trim();
+  if(!name||!msg){alert((document.documentElement.lang==='en'?'Please fill in name and message.':'Compila nome e messaggio.'));return}
+  const labels={early:'Early access',license:'Licenza',support:'Assistenza',feature:'Suggerimento',other:'Altro'};
+  const subj='[DropDeck] '+(labels[type.value]||'Richiesta')+' – '+name;
+  const body='Tipo: '+(labels[type.value]||'—')+'\nNome: '+name+'\n\n'+msg+'\n\n—\nInviato da https://iacreatorcar.github.io/dj-live/landing/';
+  window.location.href='mailto:info@cdalise.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
+});
 
 /* Video: carica solo se disponibile; se manca il file mostra il poster con badge "Prossimamente" */
 (async function initVideos(){
