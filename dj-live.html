@@ -714,7 +714,13 @@ class Deck{
     q('.lph').onclick=()=>{this.focus();this.loopHalf(this.shift)};
     q('.lpd').onclick=()=>{this.focus();this.loopDouble(this.shift)};
     const r=q('.rate');
-    r.oninput=()=>{if(this.synced)this.setSynced(false);this.setRate(1+r.value/100)};   // pitch a mano = sync off
+    r.oninput=()=>{
+      // Se brani con stessa BPM e sync attivo: mantieni sync, specchia il pitch anche sull'altro deck così restano agganciati
+      const o=this.other, sameBpm=this.synced&&this.bpm&&o.bpm&&Math.abs(this.bpm-o.bpm)<.5;
+      if(this.synced&&!sameBpm)this.setSynced(false);
+      this.setRate(1+r.value/100);
+      if(sameBpm&&!this._mirrorRate){o._mirrorRate=true;try{const or=o.q('.rate');or.value=r.value;o.setRate(1+r.value/100)}finally{o._mirrorRate=false}}
+    };
     r.ondblclick=()=>{r.value=0;r.oninput()};
     q('.range').onclick=()=>this.setRange({8:16,16:50,50:8}[this.range]);
     q('.bpm').onclick=()=>this.tap();
