@@ -1,3 +1,5 @@
+<p align="center"><img src="landing/img/banner.jpeg" alt="DropDeck Console" width="900"></p>
+
 # DropDeck
 
 ![DropDeck console](landing/img/console-sync-locked.png)
