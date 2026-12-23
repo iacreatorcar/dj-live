@@ -1754,13 +1754,12 @@ $('smp').innerHTML=[0,1,2,3].map(i=>`<button title="Suona · Shift = carica il b
 [...$('smp').children].forEach((b,i)=>b.onclick=()=>{SAMPLER.pad(i,anyShift());clearUiShift()});
 knob($('kSmp'),{min:0,max:1,val:.8,def:.8,label:'Vol',on:v=>SAMPLER.g.gain.setTargetAtTime(v,ac.currentTime,.02)});
 $('tFx').onclick=()=>$('tFx').classList.toggle('on',!document.body.classList.toggle('nofx'));
-if(SET.fxLink){FX_LINK=true;$('fxLink').classList.add('on')}
+$('tLib').onclick=()=>$('tLib').classList.toggle('on',!document.body.classList.toggle('nolib'));
 $('fxLink').onclick=()=>{FX_LINK=!FX_LINK;$('fxLink').classList.toggle('on',FX_LINK);SET.fxLink=FX_LINK;saveSet();
   toast(FX_LINK?'FX collegati: deck 1 ↔ deck 2':'FX indipendenti');
   if(FX_LINK){                                         // allinea subito B ad A
     setFxType(B,A.fx.type);B.kBeats?.set?.(A.fx.div);B.kWet?.set?.(A.fx.amt);
     if(B.fx.on!==A.fx.on){B.fx.on=A.fx.on;B.fx.update();refreshFx()}}};
-$('tLib').onclick=()=>$('tLib').classList.toggle('on',!document.body.classList.toggle('nolib'));
 
 /* ===================== COLOR FX (pannello club) ===================== */
 const setScfx=t=>{SCFX.type=SCFX.type===t&&t!=='FILTER'?'FILTER':t;          // ripremere il tasto acceso = torna a FILTER
@@ -1772,6 +1771,7 @@ setInterval(()=>{fxLcd(A);fxLcd(B)},500);
 /* ===================== IMPOSTAZIONI: skin, tablet, schermo ===================== */
 const SET=(()=>{try{return JSON.parse(localStorage.getItem('djfly.settings')||'{}')}catch(e){return {}}})();
 const saveSet=()=>{try{localStorage.setItem('djfly.settings',JSON.stringify(SET))}catch(e){}};
+if(SET.fxLink){FX_LINK=true;$('fxLink').classList.add('on')}
 const LABELS={studio:['Level','Treble','Mid','Bass','Filter'],metal:['Trim','Hi','Mid','Low','Color']};
 function applySkin(s){
   SKIN=s;SET.skin=s;saveSet();document.body.dataset.skin=s;document.body.classList.toggle('metal',s!=='studio');
