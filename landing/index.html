@@ -538,7 +538,7 @@ document.getElementById('reqForm').addEventListener('submit',function(ev){
     else throw 0}
     catch(_){
       const div=document.createElement('div');div.className='vph';
-      div.innerHTML=`<img src="${poster}" alt=""><span class="pbadge">Prossimamente</span>`;fig.prepend(div)}
+      div.innerHTML=`<img src="${poster}" alt="">`;fig.prepend(div)}
   }
   if(any){const h=document.getElementById('vdhint');if(h)h.remove()}
 })();
