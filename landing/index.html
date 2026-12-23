@@ -5,8 +5,24 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>DropDeck — di DJ Fly</title>
-<meta name="description" content="Console DJ a due deck: presentazione e roadmap del progetto.">
+<meta name="description" content="Console DJ a due deck: sync al centesimo, FX per deck, controllo con la mano via webcam, MIDI pronto. Zero installazione, nel browser.">
 <meta name="theme-color" content="#0b0d11">
+<!-- Preview per social e chat: Open Graph + Twitter Card -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="DropDeck — console DJ a due deck nel browser">
+<meta property="og:description" content="Sync al centesimo, FX per deck, controllo con la mano via webcam, MIDI pronto, modalità compat. Zero installazione. Open source.">
+<meta property="og:image" content="https://iacreatorcar.github.io/dj-live/landing/img/console-sync-locked.png">
+<meta property="og:image:width" content="1900">
+<meta property="og:image:height" content="930">
+<meta property="og:image:alt" content="DropDeck: due deck con sync agganciato a 0.0 ms, 120 BPM identici, waveform colorata, FX accesi">
+<meta property="og:url" content="https://iacreatorcar.github.io/dj-live/landing/">
+<meta property="og:site_name" content="DropDeck">
+<meta property="og:locale" content="it_IT">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DropDeck — console DJ a due deck nel browser">
+<meta name="twitter:description" content="Sync al centesimo, FX per deck, controllo con la mano via webcam, MIDI pronto. Zero installazione.">
+<meta name="twitter:image" content="https://iacreatorcar.github.io/dj-live/landing/img/console-sync-locked.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23141820'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23ff7a2f' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%235aa2ff'/%3E%3C/svg%3E">
 <style>
 /* Tema unico scuro: è una pagina di presentazione di una console DJ, il buio fa parte del prodotto.
@@ -109,6 +125,18 @@ li.done .dot{border-color:var(--ok);color:var(--ok)} li.run .dot{border-color:va
 
 /* contatti */
 .contact{background:linear-gradient(135deg,rgba(79,155,255,.12),rgba(255,122,47,.12));border:1px solid var(--line);border-radius:16px;padding:clamp(24px,5vw,48px);display:grid;gap:16px}
+.videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:20px}
+.vid{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.vid video{width:100%;aspect-ratio:9/16;object-fit:cover;background:#000;display:block}
+.vph{position:relative;aspect-ratio:9/16;background:#000;overflow:hidden}
+.vph img{width:100%;height:100%;object-fit:cover;opacity:.55;filter:blur(1px)}
+.pbadge{position:absolute;inset:auto 0 50% 0;text-align:center;color:#fff;font-weight:800;font-size:16px;letter-spacing:.08em;text-transform:uppercase;text-shadow:0 2px 8px #000c}
+.vid figcaption{padding:10px 14px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+.follow-grid{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;justify-content:center}
+.follow-grid .btn{flex:0 1 auto}
+.share{text-align:center}
+.share-btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.share-btns .btn{padding:10px 16px;font-size:14px}
 footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);font-size:13px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -124,6 +152,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       <a href="#features" data-i="nav.features">Funzioni</a>
       <a href="#how" data-i="nav.how">Come funziona</a>
       <a href="#roadmap" data-i="nav.roadmap">Roadmap</a>
+      <a href="#video" data-i="nav.video">Video</a>
+      <a href="#follow" data-i="nav.follow">GitHub</a>
       <a href="#access" data-i="nav.access">Early access</a>
     </nav>
     <div class="lang" role="group" aria-label="Language">
@@ -319,6 +349,43 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   </div>
 </section>
 
+<section id="video">
+  <div class="wrap">
+    <p class="kicker" data-i="vd.kicker">Guardala in azione</p>
+    <h2 data-i="vd.title">Video demo</h2>
+    <p class="lead" data-i="vd.lead">Mini-demo filmate dal telefono durante le prove. Nuovi video in arrivo ogni settimana.</p>
+    <div class="videos" id="videos">
+      <figure class="vid" data-src="video/demo-1.mp4" data-poster="img/console-sync-locked.png"><figcaption data-i="vd.c1">Mix live con sync al centesimo</figcaption></figure>
+      <figure class="vid" data-src="video/demo-2.mp4" data-poster="img/console-club-live.png"><figcaption data-i="vd.c2">Controllo con la mano via webcam</figcaption></figure>
+      <figure class="vid" data-src="video/demo-3.mp4" data-poster="img/console-live.png"><figcaption data-i="vd.c3">FX Repeater, Cut e Double in azione</figcaption></figure>
+    </div>
+    <p class="lead" style="margin-top:14px;text-align:center" data-i="vd.hint" id="vdhint">Caricamento dei video in corso. Torna fra poco o seguici per la notifica.</p>
+  </div>
+</section>
+
+<section id="follow">
+  <div class="wrap">
+    <p class="kicker" data-i="fw.kicker">Supporta il progetto</p>
+    <h2 data-i="fw.title">Metti una stella e segui DropDeck</h2>
+    <p class="lead" data-i="fw.lead">È un progetto open source di una persona sola. Ogni stella su GitHub lo rende più visibile e aiuta ad andare avanti.</p>
+    <div class="follow-grid">
+      <a class="btn primary" href="https://github.com/iacreatorcar/dj-live" target="_blank" rel="noopener">⭐ Metti una stella su GitHub</a>
+      <a class="btn" href="https://github.com/iacreatorcar/dj-live/fork" target="_blank" rel="noopener">⑂ Forka il repository</a>
+      <a class="btn" href="https://github.com/iacreatorcar/dj-live/issues/new" target="_blank" rel="noopener" data-i="fw.issue">💡 Suggerisci una funzione</a>
+      <a class="btn" href="https://github.com/iacreatorcar/dj-live/subscription" target="_blank" rel="noopener" data-i="fw.watch">🔔 Iscriviti agli aggiornamenti</a>
+    </div>
+    <div class="share">
+      <p class="kicker" style="margin:18px 0 6px" data-i="fw.share">Condividi</p>
+      <div class="share-btns">
+        <a class="btn" target="_blank" rel="noopener" href="https://x.com/intent/tweet?text=DropDeck%20%E2%80%94%20console%20DJ%20a%20due%20deck%20nel%20browser%2C%20open%20source&url=https%3A%2F%2Fiacreatorcar.github.io%2Fdj-live%2F">𝕏 su X</a>
+        <a class="btn" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fiacreatorcar.github.io%2Fdj-live%2F">in LinkedIn</a>
+        <a class="btn" target="_blank" rel="noopener" href="https://t.me/share/url?url=https%3A%2F%2Fiacreatorcar.github.io%2Fdj-live%2F&text=DropDeck%20%E2%80%94%20console%20DJ%20a%20due%20deck%20nel%20browser">✈ Telegram</a>
+        <a class="btn" target="_blank" rel="noopener" href="https://api.whatsapp.com/send?text=DropDeck%20%E2%80%94%20console%20DJ%20a%20due%20deck%20nel%20browser%3A%20https%3A%2F%2Fiacreatorcar.github.io%2Fdj-live%2F">🟢 WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="access">
   <div class="wrap">
     <div class="contact">
@@ -343,7 +410,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <script>
 // Testi EN. L'italiano è nel markup ed è letto all'avvio, così la pagina funziona anche senza JS.
 const EN={
- 'nav.problem':'Who it\'s for','nav.features':'Features','nav.how':'How it works','nav.roadmap':'Roadmap','nav.access':'Early access',
+ 'nav.problem':'Who it\'s for','nav.features':'Features','nav.how':'How it works','nav.roadmap':'Roadmap','nav.video':'Video','nav.follow':'GitHub','nav.access':'Early access',
+ 'vd.kicker':'See it in action','vd.title':'Demo videos','vd.lead':'Short demos shot with a phone during testing. New videos every week.',
+ 'vd.c1':'Live mix with hundredth-precision sync','vd.c2':'Hand control via webcam','vd.c3':'FX Repeater, Cut and Double in action','vd.hint':'Videos are being uploaded. Come back soon or follow for notifications.',
+ 'fw.kicker':'Support the project','fw.title':'Star and follow DropDeck','fw.lead':'A one-person open-source project. Every GitHub star makes it more visible and helps it keep moving.',
+ 'fw.issue':'💡 Suggest a feature','fw.watch':'🔔 Watch for updates','fw.share':'Share',
  'hero.badge':'In development · Early access',
  'hero.lead':'A two-deck DJ console you play with a controller, touch, keyboard or hand gestures. Tight sync, per-deck effects and a separate headphone cue, with nothing to install.',
  'hero.cta1':'Request early access','hero.cta2':'See the roadmap',
@@ -414,6 +485,22 @@ function setLang(l){
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
 let saved=null;try{saved=localStorage.getItem('flydj.lang')}catch(e){}
 setLang(saved||((navigator.language||'it').toLowerCase().startsWith('it')?'it':'en'));
+
+/* Video: carica solo se disponibile; se manca il file mostra il poster con badge "Prossimamente" */
+(async function initVideos(){
+  const vids=document.querySelectorAll('#videos .vid');let any=false;
+  for(const fig of vids){
+    const src=fig.dataset.src,poster=fig.dataset.poster;
+    try{const r=await fetch(src,{method:'HEAD'});if(r.ok){
+      const v=document.createElement('video');v.controls=true;v.preload='metadata';v.playsInline=true;v.poster=poster;
+      const s=document.createElement('source');s.src=src;s.type='video/mp4';v.appendChild(s);fig.prepend(v);any=true}
+    else throw 0}
+    catch(_){
+      const div=document.createElement('div');div.className='vph';
+      div.innerHTML=`<img src="${poster}" alt=""><span class="pbadge">Prossimamente</span>`;fig.prepend(div)}
+  }
+  if(any){const h=document.getElementById('vdhint');if(h)h.remove()}
+})();
 </script>
 </body>
 </html>
