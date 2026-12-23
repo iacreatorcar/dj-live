@@ -1,10 +1,26 @@
 # DropDeck
 
+![DropDeck console](landing/img/console-sync-locked.png)
+
 Console DJ a due deck che gira interamente nel browser: motore audio Web Audio, controller via Web MIDI, gesti delle mani da webcam, installabile come PWA. Nessun server, nessuna build.
 
 Autore: **DJ Fly** · progetto **DropDeck**.
 
 **Presentazione e roadmap:** https://flydj.cdalise.com
+
+## Schermate
+
+| Sync agganciato + Browse | Mix live S·Compat |
+|---|---|
+| ![Sync 0.0 ms](landing/img/console-sync-locked.png) | ![Mix live](landing/img/console-club-live.png) |
+
+| Console con mano virtuale | All-in-One + Impostazioni |
+|---|---|
+| ![Controllo mano](landing/img/console-live.png) | ![All-in-One](landing/img/console-allin-live.png) |
+
+| Pannello MIDI | Pannello Impostazioni |
+|---|---|
+| ![MIDI](landing/img/panel-midi.png) | ![Impostazioni](landing/img/panel-settings.png) |
 
 > Stato: **in sviluppo · early access aperto**. La console (`dj-live.html`) è distribuita in questo repository per il test pubblico; online c'è la landing in `landing/`.
 
