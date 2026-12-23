@@ -178,7 +178,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     <p class="lead" data-i="ft.lead">Tutto quello che segue funziona oggi nella versione in sviluppo.</p>
     <div class="feat">
       <div class="frow">
-        <figure><img src="img/console-allin-live.png" width="1900" height="930" loading="lazy" alt="Skin All-in-One con jog ad anello LED, pannello Impostazioni aperto, modalità S·Compat attiva" data-i-alt="shot.allinlive"><figcaption class="cap" data-i="cap.allinlive">Skin All-in-One · modalità S·Compat · pannello Impostazioni aperto</figcaption></figure>
+        <figure><img src="img/console-club-live.png" width="1900" height="920" loading="lazy" alt="Mix live in modalità S·Compat con due brani caricati, Color FX attivo, mano virtuale che preme MUSICA OFF" data-i-alt="shot.clublive"><figcaption class="cap" data-i="cap.clublive">Mix live · modalità S·Compat · Color FX · controllo con la mano</figcaption></figure>
         <div>
           <h3 data-i="f1.t">Due deck con sync preciso</h3>
           <ul>
@@ -195,7 +195,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
         </div>
       </div>
       <div class="frow rev">
-        <figure><img src="img/panel-midi.png" width="1900" height="930" loading="lazy" alt="Pannello Controller MIDI aperto con configurazione guidata, preset, mappa completa, assegnazione singola e uscita audio e cuffia" data-i-alt="shot.midi"><figcaption class="cap" data-i="cap.midi">Pannello Controller MIDI · configurazione guidata, preset e LEARN</figcaption></figure>
+        <figure><img src="img/console-sync-locked.png" width="1900" height="930" loading="lazy" alt="Sync agganciato a 0.0 ms: stesso brano in Instant Doubles sui due deck, 120 BPM identici, Auto Loop armato, FX accesi, filtro Browse per fascia di BPM" data-i-alt="shot.sync"><figcaption class="cap" data-i="cap.sync">Sync agganciato · Fase 0.0 ms · Instant Doubles · Browse per fascia di BPM</figcaption></figure>
         <div>
           <h3 data-i="f3.t">Controller MIDI pronto all'uso</h3>
           <ul>
@@ -222,6 +222,27 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
           <ul>
             <li data-i="f6.a">Modalità tablet: tasti e pad ingranditi per il dito, schermo sempre acceso durante il set.</li>
             <li data-i="f6.b">Installabile come app su Android e desktop quando la pagina è in HTTPS.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="frow rev">
+        <figure><img src="img/console-allin-live.png" width="1900" height="930" loading="lazy" alt="Skin All-in-One con jog ad anello LED, pannello Impostazioni aperto, modalità S·Compat attiva" data-i-alt="shot.allinlive"><figcaption class="cap" data-i="cap.allinlive">Skin All-in-One · jog con anello LED e modalità S·Compat</figcaption></figure>
+        <div>
+          <h3 data-i="f7.t">Controller MIDI con LEARN</h3>
+          <ul>
+            <li data-i="f7.a">Configurazione guidata passo passo, preset incorporato per il controller di riferimento, "Rifai mixer e FX" per rimappare solo le parti che servono.</li>
+            <li data-i="f7.b">LEARN per assegnare un singolo comando con SHIFT, con export e import della mappa.</li>
+            <li data-i="f7.c">Uscita audio dedicata per master (1-2) e cuffia (3-4), con test audio.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="frow">
+        <figure><img src="img/panel-midi.png" width="1900" height="930" loading="lazy" alt="Pannello Controller MIDI aperto con configurazione guidata, preset, mappa completa, assegnazione singola e uscita audio e cuffia" data-i-alt="shot.midi"><figcaption class="cap" data-i="cap.midi">Pannello Controller MIDI · configurazione guidata, preset e LEARN</figcaption></figure>
+        <div>
+          <h3 data-i="f8.t">Libreria che capisce il tuo set</h3>
+          <ul>
+            <li data-i="f8.a">Files, In corso (ciò che sta suonando ora, aggiornato in tempo reale), Browse per fascia di BPM, Prepare per la coda, Suonati per lo storico della sessione.</li>
+            <li data-i="f8.b">Caricamento di cartelle intere (anche da disco con il picker di Chrome/Edge), con sottocartelle incluse, su tutti i formati audio supportati dal browser.</li>
           </ul>
         </div>
       </div>
@@ -330,8 +351,14 @@ const EN={
  'cap.studio':'Real console screenshot · Studio skin · test tracks',
  'shot.live':'DropDeck console in use: dual decks with colored waveform, central mixer, FX, V·Compat mode active and hand-gesture control',
  'cap.live':'Live session · V·Compat mode · virtual hand active · Barbara Tucker "Beautiful People" playing',
+ 'shot.clublive':'Live mix in S·Compat mode with two tracks loaded, Color FX active, virtual hand pressing MUSICA OFF',
+ 'cap.clublive':'Live mix · S·Compat mode · Color FX · hand control',
+ 'shot.sync':'Sync locked at 0.0 ms: same track in Instant Doubles on both decks, identical 120 BPM, Auto Loop armed, FX on, Browse filter by BPM range',
+ 'cap.sync':'Sync locked · Phase 0.0 ms · Instant Doubles · Browse by BPM range',
  'shot.allinlive':'All-in-One skin with LED ring jog, Settings panel open, S·Compat mode active',
- 'cap.allinlive':'All-in-One skin · S·Compat mode · Settings panel open',
+ 'cap.allinlive':'All-in-One skin · LED ring jog and S·Compat mode',
+ 'f7.t':'MIDI controller with LEARN','f7.a':'Step-by-step guided setup, built-in preset for the reference controller, "Redo mixer and FX" to remap only the parts you need.','f7.b':'LEARN to assign a single command with SHIFT, with map export and import.','f7.c':'Dedicated audio output for master (1-2) and headphones (3-4), with audio test.',
+ 'f8.t':'Library that gets your set','f8.a':'Files, Now playing (what\'s playing right now, updated live), Browse by BPM range, Prepare for the queue, Played for the session history.','f8.b':'Full-folder loading (also from disk via Chrome/Edge picker), subfolders included, across every audio format the browser supports.',
  'shot.midi':'MIDI controller panel open with guided setup, preset, full map, single assign and audio output and headphone section',
  'cap.midi':'MIDI controller panel · guided setup, preset and LEARN',
  'shot.settings':'Settings panel with DropDeck, V·Compat, S·Compat modes, skin picker, webcam controls, voice commands, tablet mode and wake lock',
