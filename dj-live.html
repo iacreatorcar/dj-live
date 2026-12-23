@@ -26,6 +26,13 @@ header{display:flex;align-items:center;gap:10px;padding:6px 12px;background:#121
 .brand{display:flex;align-items:baseline;gap:8px;margin-right:6px;white-space:nowrap}
 .brand b{font:800 17px Unbounded;letter-spacing:.02em} .brand b span{color:var(--b)}
 .brand small{font:800 9px Unbounded;color:var(--dim);letter-spacing:.2em}
+#modeBadge{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:4px;font:800 10px Unbounded;letter-spacing:.14em;background:#2a2d35;color:#f5d020;border:1px solid #f5d020;text-transform:uppercase}
+body[data-mode=v] #modeBadge{background:#162a4a;color:#4aa8ff;border-color:#4aa8ff}
+body[data-mode=s] #modeBadge{background:#2a1e14;color:#ff9a3c;border-color:#ff9a3c}
+.modes{display:grid;gap:6px;margin-top:4px}
+.mode{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:8px 10px;border-radius:8px;font:600 12px Manrope;--c:#c9cbd0}
+.mode b{font:800 12px Unbounded} .mode span{color:var(--dim);font-weight:600;line-height:1.35;font-size:11px}
+.mode.on{background:#16263a;color:var(--text);border-color:#2f9cff} .mode.on span{color:#b9cbe0}
 header .sep{width:1px;height:20px;background:var(--line)}
 #mvu{flex:1;height:6px;background:#1c1c20;border-radius:3px;overflow:hidden;min-width:40px}
 #mvu i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3cc85a 70%,var(--cue) 85%,#e5322b)}
@@ -260,7 +267,8 @@ body.tablet .bpm{font-size:26px}
 </head>
 <body>
 <header>
-  <div class="brand"><b>CD FLY<span>DJ</span></b><small>TRACK PRO</small></div>
+  <div class="brand"><b>DROP<span>DECK</span></b><small>CONSOLE</small></div>
+  <span id="modeBadge" hidden></span>
   <button id="bRec" style="--c:#e5322b" title="Registra il mix in WAV (come il pannello REC dei software DJ)">● REC</button>
   <button id="bAg" class="on" style="--c:#3cc85a" title="Auto Gain: porta tutti i brani allo stesso volume percepito">AUTO GAIN</button>
   <button id="bSet" style="--c:#c9cbd0" title="Impostazioni: skin Club e All-in-One, modalità tablet, schermo intero">⚙</button>
@@ -319,6 +327,13 @@ body.tablet .bpm{font-size:26px}
 </section>
 <aside id="setp" class="drawer">
   <h3>Impostazioni <button id="sClose">✕</button></h3>
+  <h4>MODALITÀ COMPATIBILITÀ</h4>
+  <div class="modes">
+    <button class="mode" data-mode="dropdeck"><b>DropDeck</b><span>Comportamento nativo: tasti e flussi di lavoro originali di DropDeck.</span></button>
+    <button class="mode" data-mode="v"><b>V · Compat</b><span>Scorciatoie e automazioni stile “V”: Spazio = play del deck attivo, Tab = cambio deck, Shift+Spazio = sync, reset di pitch/EQ/FX al caricamento, auto pitch match, label “Gain”.</span></button>
+    <button class="mode" data-mode="s"><b>S · Compat</b><span>Scorciatoie stile “S”: W/S play, I/K cue, Q/A reverse-censor, 1-5/6-0 hot cue, [/' loop, T/G Y/H pitch bend, Z X C V sampler. Comportamento vicino al layout originale.</span></button>
+  </div>
+  <div class="mst">Le modalità alternano solo scorciatoie, automazioni e nomi delle manopole. Nessun marchio o logo di terzi viene usato.</div>
   <h4>SKIN / TEMPLATE</h4>
   <div class="skins">
     <button class="skin" data-skin="studio"><b>DropDeck · Studio</b><span>Layout software classico, mixer essenziale con filtro.</span></button>
@@ -716,6 +731,13 @@ class Deck{
         else this.offset=o.offset;
         toast(`Instant Double: deck ${this.num} = deck ${o.num}`)}
       else if(this.synced)this.follow();else if(o.synced)o.follow();
+      // Modalità V: al caricamento azzera pitch/EQ/FX e, se l'altro deck suona, aggancia il tempo
+      if(MODE==='v'&&!(o.track===t&&o.buf)){
+        const r=this.q('.rate');if(r){r.value=0;r.oninput?.()}
+        this.kHi?.set?.(0);this.kMid?.set?.(0);this.kLow?.set?.(0);this.kFlt?.set?.(0);
+        if(this.fx?.on)this.fx.setOn(false);
+        if(o.playing&&o.bpm&&this.bpm&&!this.synced)this.syncPress?.();
+      }
       this.refresh();renderLib();
       setTimeout(()=>this.buf===buf&&this.ensureRev(),400);              // buffer al contrario per scratch e censor
     }catch(e){this.q('.title').textContent='Formato non supportato: '+t.title}
@@ -1693,6 +1715,19 @@ function applySkin(s){
   if(s==='studio'&&SCFX.type!=='FILTER')setScfx('FILTER');   // nella skin software DJ la manopola resta un filtro
   refreshFx()}
 document.querySelectorAll('.skin').forEach(b=>b.onclick=()=>applySkin(b.dataset.skin));
+/* ===================== MODALITÀ COMPATIBILITÀ (DropDeck / V / S) ===================== */
+let MODE=SET.mode||'dropdeck';
+const MODE_BADGE={dropdeck:'',v:'V · COMPAT',s:'S · COMPAT'};
+function applyMode(m){
+  if(!MODE_BADGE.hasOwnProperty(m))m='dropdeck';
+  MODE=m;SET.mode=m;saveSet();document.body.dataset.mode=m;
+  const b=$('modeBadge');if(b){b.textContent=MODE_BADGE[m]||'';b.hidden=!MODE_BADGE[m]}
+  document.querySelectorAll('.mode').forEach(x=>x.classList.toggle('on',x.dataset.mode===m));
+  // V mode: prima manopola strip chiamata "Gain" (invece di Trim/Level)
+  if(SKIN){applySkin(SKIN);                                      // ri-applica skin per aggiornare label
+    if(m==='v')document.querySelectorAll('.strip .klev small').forEach(e=>e.textContent='Gain')}
+}
+document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>applyMode(b.dataset.mode));
 function applyTablet(on){SET.tablet=on;saveSet();document.body.classList.toggle('tablet',on);$('sTab').checked=on}
 $('sTab').onchange=e=>applyTablet(e.target.checked);
 // schermo sempre acceso (Wake Lock): il tablet non si spegne a metà set
@@ -1757,6 +1792,7 @@ $('sVoice').onchange=e=>voiceSet(e.target.checked);
 $('sCamPos').value=SET.camPos||'tr';$('sCamPos').onchange=e=>{SET.camPos=e.target.value;saveSet()};
 $('sDwell').checked=SET.dwell!==false;$('sDwell').onchange=e=>{SET.dwell=e.target.checked;saveSet()};
 applySkin({serato:'studio',djm:'club',xdj:'allin'}[SET.skin]||SET.skin||'studio');
+applyMode(SET.mode||'dropdeck');
 applyTablet(SET.tablet??matchMedia('(pointer:coarse)').matches);   // su tablet/telefono parte già in modalità touch
 
 /* ===================== MIDI LEARN (come OSC / MIDI Assign) =====================
@@ -1854,6 +1890,17 @@ const SMP_KEYS=['KeyZ','KeyX','KeyC','KeyV'];
 const held={};
 addEventListener('keydown',e=>{
   if(e.target.matches?.('input,select,textarea'))return;
+  // Modalità V: Spazio=play del deck attivo, Shift+Spazio=sync, Tab=cambio deck, NumPad+/- pitch
+  if(MODE==='v'){
+    const d=FOCUS||A;
+    if(e.code==='Space'){e.preventDefault();if(e.repeat)return;
+      if(e.shiftKey)d.syncPress();else d.toggle();return}
+    if(e.code==='Tab'){e.preventDefault();(FOCUS===A?B:A).focus();toast('Deck attivo: '+(FOCUS?.num));return}
+    if(e.code==='NumpadAdd'||e.code==='NumpadSubtract'){e.preventDefault();
+      const step=e.ctrlKey?0.2:e.shiftKey?0.01:0.05,sign=e.code==='NumpadAdd'?1:-1;
+      const r=d.q('.rate');r.value=clamp(+r.value+sign*step*100,+r.min,+r.max);r.oninput();return}
+    if(e.code==='NumpadMultiply'){e.preventDefault();const r=d.q('.rate');r.value=0;r.oninput();return}
+  }
   if(e.ctrlKey&&e.code==='KeyF'){e.preventDefault();return $('srch').focus()}
   if(e.ctrlKey&&e.code==='KeyP'){e.preventDefault();const t=byId(LIB.sel);if(t&&!LIB.prepare.includes(t.id)){LIB.prepare.push(t.id);renderLib()}return}
   if(e.code==='ArrowUp'||e.code==='ArrowDown'){e.preventDefault();return browse(e.code==='ArrowUp'?-1:1)}
