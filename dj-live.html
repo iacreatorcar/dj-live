@@ -29,14 +29,29 @@ header{display:flex;align-items:center;gap:10px;padding:6px 12px;background:#121
 #modeBadge{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:4px;font:800 10px Unbounded;letter-spacing:.14em;background:#2a2d35;color:#f5d020;border:1px solid #f5d020;text-transform:uppercase}
 body[data-mode=v] #modeBadge{background:#162a4a;color:#4aa8ff;border-color:#4aa8ff}
 body[data-mode=s] #modeBadge{background:#2a1e14;color:#ff9a3c;border-color:#ff9a3c}
-/* Layout modalità S: waveform grandi in stack, pad più grandi, libreria evidenziata (stile console classica con waveform centrali) */
-body[data-mode=s] #waves{grid-template-rows:90px 90px;gap:2px}
-body[data-mode=s] .wrow b{font-size:14px;top:6px;left:10px}
-body[data-mode=s] .pad{height:46px;font-size:12px;font-weight:800}
-body[data-mode=s] .ptabs button.on{border-bottom-color:#2f9cff;color:#cfe8ff}
-body[data-mode=s] .ov{height:34px}
-body[data-mode=s] #lib{border-top:2px solid #2f9cff}
-body[data-mode=s].tablet #waves{grid-template-rows:70px 70px}
+/* Layout modalità S: tema scuro con accenti cyan, waveform centrali grandi, jog prominenti, libreria con bordo cyan */
+body[data-mode=s]{background:#0a0d12}
+body[data-mode=s] header{background:#101520;border-bottom:1px solid #1e2a3a}
+body[data-mode=s] #waves{grid-template-rows:96px 96px;gap:2px;background:#000;border-bottom:2px solid #00c8ff}
+body[data-mode=s] .wrow b{font-size:14px;top:6px;left:10px;color:#00c8ff;text-shadow:0 0 6px #000}
+body[data-mode=s] main{background:#0a0d12;gap:4px;padding:6px}
+body[data-mode=s] .deck,body[data-mode=s] .mixer{background:#111621;border:1px solid #1e2a3a;border-top:2px solid #00c8ff}
+body[data-mode=s] #deckA,body[data-mode=s] .c-A{--c:#00c8ff}
+body[data-mode=s] #deckB,body[data-mode=s] .c-B{--c:#ff5a3c}
+body[data-mode=s] .ov{height:34px;border-radius:4px;background:#05080c}
+body[data-mode=s] .pad{height:48px;font-size:13px;font-weight:800;background:#0d131c;border:1px solid #1e2a3a;border-radius:4px}
+body[data-mode=s] .pad.set{border-color:var(--pc);box-shadow:0 0 12px color-mix(in srgb,var(--pc) 70%,transparent),inset 0 -3px 0 var(--pc)}
+body[data-mode=s] .ptabs button.on{border-bottom-color:#00c8ff;color:#cfeaff}
+body[data-mode=s] .tr button,body[data-mode=s] .tr2 button,body[data-mode=s] .bp{background:#0d131c;border:1px solid #1e2a3a;color:#cfeaff}
+body[data-mode=s] .play{background:#102a3e;color:#00c8ff;border-color:#00c8ff}
+body[data-mode=s] .sync.on{background:#102a3e;color:#00c8ff;border-color:#00c8ff;box-shadow:0 0 10px #00c8ff50}
+body[data-mode=s] #lib{border-top:3px solid #00c8ff;background:#0d131c}
+body[data-mode=s] .ltabs button.on{border-bottom-color:#00c8ff;color:#cfeaff}
+body[data-mode=s] #rows tr.sel{background:#102a3e;color:#cfeaff}
+body[data-mode=s] #rows tr.onA{background:#0b2235}
+body[data-mode=s] #rows tr.onB{background:#2a140d}
+body[data-mode=s] .fxu{border-top:2px solid #00c8ff}
+body[data-mode=s].tablet #waves{grid-template-rows:76px 76px}
 /* Layout modalità V: waveform compatte, mixer e FX più prominenti, due deck affiancati classici */
 body[data-mode=v] #waves{grid-template-rows:72px 72px}
 body[data-mode=v] .deck{border-top-width:3px}
